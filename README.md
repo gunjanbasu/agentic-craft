@@ -70,3 +70,5 @@ The system is designed entirely around human biology/neuroscience analogies to s
 - To add new primitive physical actions, add them to `runNanoOp` inside `src/brain/has/executor.js`, then map them to `muscles.js`.
 - To give James baseline knowledge, place text files in `data/knowledge/` and they will be ingested on startup.
 - Never directly call `bot.chat` outside of `nervous_system.js` to ensure all chat goes through the memory buffer and cooldown limits.
+
+> **Note:** This repository is actively maintained by minexblock.
