@@ -1,0 +1,32 @@
+{
+  "name": "mc_ai_v2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Arctic Nodes",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@lancedb/lancedb": "^0.30.0",
+    "@qdrant/js-client-rest": "^1.18.0",
+    "axios": "^1.18.1",
+    "chalk": "^4.1.2",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.0",
+    "js-yaml": "^5.2.0",
+    "mineflayer": "^4.37.1",
+    "mineflayer-pathfinder": "^2.4.5",
+    "mineflayer-statemachine": "^1.7.0",
+    "redis": "^6.0.1",
+    "socket.io": "^4.8.3",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

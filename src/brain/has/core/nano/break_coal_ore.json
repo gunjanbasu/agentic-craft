@@ -1,0 +1,20 @@
+{
+  "name": "break_coal_ore",
+  "layer": "nano",
+  "description": "Break a coal_ore block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "coal_ore"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "coal_ore"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "craft_furnace",
+  "layer": "micro",
+  "description": "Specialized: Craft a furnace",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "furnace"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(furnace)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

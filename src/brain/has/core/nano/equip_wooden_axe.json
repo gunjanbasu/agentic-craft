@@ -1,0 +1,14 @@
+{
+  "name": "equip_wooden_axe",
+  "layer": "nano",
+  "description": "Equip wooden_axe to your hand.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EQUIP_ITEM",
+      "params": {
+        "item": "wooden_axe"
+      }
+    }
+  ]
+}

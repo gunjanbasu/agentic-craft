@@ -1,0 +1,20 @@
+{
+  "name": "craft_crafting_table",
+  "layer": "micro",
+  "description": "Specialized: Craft a crafting_table",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "crafting_table"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(crafting_table)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "mine_iron_ore",
+  "layer": "micro",
+  "description": "Specialized: Find and mine iron_ore",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_iron_ore"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_iron_ore"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(raw_iron)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

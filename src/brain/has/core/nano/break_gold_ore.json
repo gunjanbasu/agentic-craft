@@ -1,0 +1,20 @@
+{
+  "name": "break_gold_ore",
+  "layer": "nano",
+  "description": "Break a gold_ore block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "gold_ore"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "gold_ore"
+      }
+    }
+  ]
+}

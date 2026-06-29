@@ -1,0 +1,14 @@
+{
+  "name": "move_to_sugar_cane",
+  "layer": "nano",
+  "description": "Move closer to sugar_cane.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "sugar_cane"
+      }
+    }
+  ]
+}

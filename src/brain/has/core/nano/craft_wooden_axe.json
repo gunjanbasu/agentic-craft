@@ -1,0 +1,14 @@
+{
+  "name": "craft_wooden_axe",
+  "layer": "nano",
+  "description": "Craft a wooden_axe.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "wooden_axe"
+      }
+    }
+  ]
+}

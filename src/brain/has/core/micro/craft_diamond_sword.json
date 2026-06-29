@@ -1,0 +1,20 @@
+{
+  "name": "craft_diamond_sword",
+  "layer": "micro",
+  "description": "Specialized: Craft a diamond_sword",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "diamond_sword"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(diamond_sword)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

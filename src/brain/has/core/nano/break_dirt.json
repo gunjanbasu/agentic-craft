@@ -1,0 +1,20 @@
+{
+  "name": "break_dirt",
+  "layer": "nano",
+  "description": "Break a dirt block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "dirt"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "dirt"
+      }
+    }
+  ]
+}

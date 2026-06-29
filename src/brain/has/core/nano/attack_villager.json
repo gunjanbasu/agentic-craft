@@ -1,0 +1,20 @@
+{
+  "name": "attack_villager",
+  "layer": "nano",
+  "description": "Attack a villager.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "villager"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "villager"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "break_furnace",
+  "layer": "nano",
+  "description": "Break a furnace block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "furnace"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "furnace"
+      }
+    }
+  ]
+}

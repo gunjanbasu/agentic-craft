@@ -1,0 +1,21 @@
+{
+  "name": "mine_stone_type",
+  "layer": "micro",
+  "description": "Generic: Finds any stone variant and mines it.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_stone"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_stone"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(cobblestone)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

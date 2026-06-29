@@ -1,0 +1,14 @@
+{
+  "name": "move_to_stone",
+  "layer": "nano",
+  "description": "Move closer to stone.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "stone"
+      }
+    }
+  ]
+}

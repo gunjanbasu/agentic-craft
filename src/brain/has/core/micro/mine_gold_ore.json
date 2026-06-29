@@ -1,0 +1,21 @@
+{
+  "name": "mine_gold_ore",
+  "layer": "micro",
+  "description": "Specialized: Find and mine gold_ore",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_gold_ore"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_gold_ore"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(raw_gold)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

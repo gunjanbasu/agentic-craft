@@ -1,0 +1,20 @@
+{
+  "name": "craft_torch",
+  "layer": "micro",
+  "description": "Specialized: Craft a torch",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "torch"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(torch)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

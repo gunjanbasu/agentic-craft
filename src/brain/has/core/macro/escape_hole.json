@@ -1,0 +1,24 @@
+{
+  "name": "escape_hole",
+  "layer": "macro",
+  "description": "Pillars up 1 block to escape a hole. Jumps and places a block (dirt, cobblestone, plank) under your feet.",
+  "params": ["block"],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "@beneath:james"
+      }
+    },
+    {
+      "op": "JUMP"
+    },
+    {
+      "op": "PLACE_BLOCK",
+      "params": {
+        "block": "$block",
+        "target": "@beneath:james"
+      }
+    }
+  ]
+}

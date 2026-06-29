@@ -1,0 +1,16 @@
+{
+  "name": "manage_inventory",
+  "layer": "micro",
+  "description": "Clears useless items from the inventory.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "drop_dirt"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "drop_cobblestone"
+    }
+  ]
+}

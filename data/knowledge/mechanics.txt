@@ -1,0 +1,26 @@
+=== MINECRAFT BASIC PROGRESSION GUIDE ===
+
+1. Getting Wood:
+- Look for blocks with "log" in their name (e.g. oak_log, birch_log).
+- You must walk up to them, look at them, and hold left click (mine) until they break.
+- Pick up the dropped item.
+
+2. Basic Crafting:
+- To craft, you must have the required items in your inventory.
+- Wood logs can be crafted into planks.
+- Planks can be crafted into sticks and a crafting_table.
+
+3. Tools:
+- A wooden_pickaxe requires planks and sticks.
+- Once you have a wooden_pickaxe, use it to mine stone to get cobblestone.
+- Upgrade to a stone_pickaxe, stone_axe, and stone_sword.
+
+4. Food & Survival:
+- Kill animals (pigs, cows, sheep, chickens) or harvest crops (wheat, carrots) for food.
+- Eat food when your hunger is low to regenerate health.
+- At night, either sleep in a bed or stay safe from monsters (zombies, skeletons, creepers).
+
+5. General Navigation:
+- If a block is blocking you, mine it.
+- If you need to go higher, jump and place blocks below you (nerd pole).
+- To cross a gap, place blocks in front of you.

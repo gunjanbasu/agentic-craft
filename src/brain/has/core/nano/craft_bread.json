@@ -1,0 +1,14 @@
+{
+  "name": "craft_bread",
+  "layer": "nano",
+  "description": "Craft a bread.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "bread"
+      }
+    }
+  ]
+}

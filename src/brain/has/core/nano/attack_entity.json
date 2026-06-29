@@ -1,0 +1,16 @@
+{
+  "name": "attack_entity",
+  "layer": "nano",
+  "description": "Attack a specific entity by name",
+  "params": [
+    "target"
+  ],
+  "steps": [
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "$target"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "place_torch",
+  "layer": "micro",
+  "description": "Specialized: Place a torch",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "equip_item",
+      "params": {
+        "item": "torch"
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "place_block",
+      "params": {
+        "block": "torch",
+        "target": "dirt"
+      }
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 1000
+      }
+    }
+  ]
+}

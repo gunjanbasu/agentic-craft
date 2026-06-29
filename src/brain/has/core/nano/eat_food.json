@@ -1,0 +1,14 @@
+{
+  "name": "eat_food",
+  "layer": "nano",
+  "description": "Eats the currently held food item.",
+  "params": [],
+  "steps": [
+    {
+      "op": "USE_ITEM",
+      "params": {
+        "ms": 2000
+      }
+    }
+  ]
+}

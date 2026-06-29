@@ -1,0 +1,37 @@
+{
+  "name": "survive_night",
+  "layer": "macro",
+  "description": "Survival: Safely passes the night by sleeping in a bed.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "hunt_sheep"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "hunt_sheep"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "hunt_sheep"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_bed"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_bed"
+    },
+    {
+      "op": "SLEEP"
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 10000
+      }
+    }
+  ]
+}

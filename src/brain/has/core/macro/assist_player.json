@@ -1,0 +1,22 @@
+{
+  "name": "assist_player",
+  "layer": "macro",
+  "description": "Follows the player, announces presence, and helps them.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "say_hello"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "follow_player"
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 5000
+      }
+    }
+  ]
+}

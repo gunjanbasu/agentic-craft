@@ -1,0 +1,14 @@
+{
+  "name": "equip_oak_planks",
+  "layer": "nano",
+  "description": "Equip oak_planks to your hand.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EQUIP_ITEM",
+      "params": {
+        "item": "oak_planks"
+      }
+    }
+  ]
+}

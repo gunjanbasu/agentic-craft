@@ -1,0 +1,42 @@
+{
+  "name": "gather_and_cook_food",
+  "layer": "macro",
+  "description": "Survival: Hunts animals and cooks the meat.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "hunt_cow"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "hunt_pig"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_furnace"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "smelt_item",
+      "params": {
+        "fuel": "oak_log",
+        "item": "beef",
+        "count": 1
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "smelt_item",
+      "params": {
+        "fuel": "oak_log",
+        "item": "porkchop",
+        "count": 1
+      }
+    }
+  ]
+}

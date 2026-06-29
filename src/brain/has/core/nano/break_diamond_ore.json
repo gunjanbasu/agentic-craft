@@ -1,0 +1,20 @@
+{
+  "name": "break_diamond_ore",
+  "layer": "nano",
+  "description": "Break a diamond_ore block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "diamond_ore"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "diamond_ore"
+      }
+    }
+  ]
+}

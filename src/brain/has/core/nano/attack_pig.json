@@ -1,0 +1,20 @@
+{
+  "name": "attack_pig",
+  "layer": "nano",
+  "description": "Attack a pig.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "pig"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "pig"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "attack_chicken",
+  "layer": "nano",
+  "description": "Attack a chicken.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "chicken"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "chicken"
+      }
+    }
+  ]
+}

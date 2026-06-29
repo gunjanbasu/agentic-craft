@@ -1,0 +1,13 @@
+{
+    "params":  [
+
+               ],
+    "layer":  "nano",
+    "name":  "sneak_toggle_off",
+    "description":  "Stop sneaking.",
+    "steps":  [
+                  {
+                      "op":  "SNEAK_TOGGLE_OFF"
+                  }
+              ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "equip_helmet",
+  "layer": "nano",
+  "description": "Equips a helmet if held.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EQUIP_ARMOR",
+      "params": {
+        "item": "iron_helmet",
+        "destination": "head"
+      }
+    }
+  ]
+}

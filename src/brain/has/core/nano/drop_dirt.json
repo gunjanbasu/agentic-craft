@@ -1,0 +1,14 @@
+{
+  "name": "drop_dirt",
+  "layer": "nano",
+  "description": "Drops a stack of dirt from inventory.",
+  "params": [],
+  "steps": [
+    {
+      "op": "DROP_ITEM",
+      "params": {
+        "item": "dirt"
+      }
+    }
+  ]
+}

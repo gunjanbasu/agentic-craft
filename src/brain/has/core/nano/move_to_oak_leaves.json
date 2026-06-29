@@ -1,0 +1,14 @@
+{
+  "name": "move_to_oak_leaves",
+  "layer": "nano",
+  "description": "Move closer to oak_leaves.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "oak_leaves"
+      }
+    }
+  ]
+}

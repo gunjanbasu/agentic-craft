@@ -1,0 +1,14 @@
+{
+  "name": "equip_apple",
+  "layer": "nano",
+  "description": "Equip apple to your hand.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EQUIP_ITEM",
+      "params": {
+        "item": "apple"
+      }
+    }
+  ]
+}

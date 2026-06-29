@@ -1,0 +1,14 @@
+{
+  "name": "craft_iron_ingot",
+  "layer": "nano",
+  "description": "Craft a iron_ingot.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "iron_ingot"
+      }
+    }
+  ]
+}

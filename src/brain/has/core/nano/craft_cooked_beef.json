@@ -1,0 +1,14 @@
+{
+  "name": "craft_cooked_beef",
+  "layer": "nano",
+  "description": "Craft a cooked_beef.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "cooked_beef"
+      }
+    }
+  ]
+}

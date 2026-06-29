@@ -1,0 +1,16 @@
+{
+  "name": "follow_player",
+  "layer": "nano",
+  "description": "Follows a player character.",
+  "params": [
+    "target"
+  ],
+  "steps": [
+    {
+      "op": "FOLLOW_ENTITY",
+      "params": {
+        "target": "$target"
+      }
+    }
+  ]
+}

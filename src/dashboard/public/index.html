@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>James v3 - Bot Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>James <span>// Core Telemetry</span></h1>
+      </div>
+      <div class="header-right">
+        <div class="status">
+          <div class="pulse"></div>
+          Live
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Physiology -->
+      <section class="panel" id="physiology-panel">
+        <h2>Physiology & Hormones</h2>
+        <div class="bar-container">
+          <label>Pain <span id="val-pain">0</span></label>
+          <div class="progress-bar"><div class="fill pain" id="fill-pain" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-container">
+          <label>Happiness (Dopamine) <span id="val-dopamine">50</span></label>
+          <div class="progress-bar"><div class="fill dopamine" id="fill-dopamine" style="width: 50%"></div></div>
+        </div>
+        <div class="bar-container">
+          <label>Stress <span id="val-stress">0</span></label>
+          <div class="progress-bar"><div class="fill stress" id="fill-stress" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-container">
+          <label>Serotonin <span id="val-serotonin">50</span></label>
+          <div class="progress-bar"><div class="fill serotonin" id="fill-serotonin" style="width: 50%"></div></div>
+        </div>
+        <div class="bar-container">
+          <label>Adrenaline <span id="val-adrenaline">0</span></label>
+          <div class="progress-bar"><div class="fill adrenaline" id="fill-adrenaline" style="width: 0%"></div></div>
+        </div>
+      </section>
+
+      <!-- Inner Monologue -->
+      <section class="panel" id="mind-panel">
+        <h2>Inner Monologue</h2>
+        <div class="log-box" id="thoughts-log">
+          <div class="thought-entry"><span style="color:var(--text-muted)">Waiting for thoughts...</span></div>
+        </div>
+      </section>
+
+      <!-- Current Plan & Goal Queue -->
+      <section class="panel" id="plan-panel">
+        <h2>Prefrontal Cortex - Goal Queue</h2>
+        <div class="info-row">
+          <span class="label">Action:</span>
+          <span class="value accent" id="val-action">Idle</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Current Goal:</span>
+          <span class="value accent-green" id="val-current-goal">Waiting for Big LLM...</span>
+        </div>
+        <div class="goal-queue-label">Planned Queue (Big LLM):</div>
+        <ol class="goal-queue" id="goal-queue-list">
+          <li class="goal-item muted">No goals yet...</li>
+        </ol>
+      </section>
+
+      <!-- AI Telemetry -->
+      <section class="panel" id="telemetry-panel">
+        <h2>AI Telemetry & LLM Metrics</h2>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">Total Requests</span>
+            <span class="metric-value reqs" id="val-tel-reqs">0</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Total Tokens</span>
+            <span class="metric-value tokens" id="val-tel-tokens">0</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Active Calls</span>
+            <span class="metric-value active" id="val-tel-active">0</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">API Errors</span>
+            <span class="metric-value error" id="val-tel-errors">0</span>
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Latest LLM Request</h3>
+            <div class="log-box code-box" id="log-tel-prompt"></div>
+          </div>
+          <div>
+            <h3>Latest LLM Response</h3>
+            <div class="log-box code-box" id="log-tel-response" style="color: var(--accent-green);"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat -->
+      <section class="panel" id="chat-panel">
+        <h2>Direct AI Chat / Command Override</h2>
+        <div class="log-box" id="chat-log" style="height: 150px;">
+          <div style="color:var(--text-muted);">[System] Chat initialized. You can set goals or ask James what he is doing. (5s cooldown)</div>
+        </div>
+        <div class="chat-input-wrap">
+          <input type="text" id="chat-input" placeholder="Give James a command or ask a question...">
+          <button id="chat-send">Send</button>
+        </div>
+      </section>
+
+      <!-- Sensory -->
+      <section class="panel" id="sensory-panel">
+        <h2>Sensory Input</h2>
+        <div class="split">
+          <div class="sensory-half">
+            <h3>Vision (Entities & Blocks)</h3>
+            <div class="log-box small" id="vision-log"></div>
+          </div>
+          <div class="sensory-half">
+            <h3>Hearing</h3>
+            <div class="log-box small" id="hearing-log"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

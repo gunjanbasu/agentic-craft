@@ -1,0 +1,20 @@
+{
+  "name": "attack_skeleton",
+  "layer": "nano",
+  "description": "Attack a skeleton.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "skeleton"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "skeleton"
+      }
+    }
+  ]
+}

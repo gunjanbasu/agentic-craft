@@ -1,0 +1,20 @@
+{
+  "name": "craft_wooden_pickaxe",
+  "layer": "micro",
+  "description": "Specialized: Craft a wooden_pickaxe",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "wooden_pickaxe"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(wooden_pickaxe)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

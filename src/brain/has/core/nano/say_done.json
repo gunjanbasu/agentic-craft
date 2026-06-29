@@ -1,0 +1,16 @@
+{
+  "name": "say_done",
+  "layer": "nano",
+  "description": "Announces completion in chat.",
+  "params": [
+    "message"
+  ],
+  "steps": [
+    {
+      "op": "CHAT",
+      "params": {
+        "message": "$message"
+      }
+    }
+  ]
+}

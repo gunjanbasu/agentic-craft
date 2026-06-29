@@ -1,0 +1,14 @@
+{
+  "name": "craft_oak_planks",
+  "layer": "nano",
+  "description": "Craft a oak_planks.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "oak_planks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "attack_creeper",
+  "layer": "nano",
+  "description": "Attack a creeper.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "creeper"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "creeper"
+      }
+    }
+  ]
+}

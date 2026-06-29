@@ -1,0 +1,20 @@
+{
+  "name": "break_wheat",
+  "layer": "nano",
+  "description": "Break a wheat block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "wheat"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "wheat"
+      }
+    }
+  ]
+}

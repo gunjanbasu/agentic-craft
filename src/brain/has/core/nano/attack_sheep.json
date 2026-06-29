@@ -1,0 +1,20 @@
+{
+  "name": "attack_sheep",
+  "layer": "nano",
+  "description": "Attack a sheep.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "sheep"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "sheep"
+      }
+    }
+  ]
+}

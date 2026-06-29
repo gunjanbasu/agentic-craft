@@ -1,0 +1,20 @@
+{
+  "name": "attack_spider",
+  "layer": "nano",
+  "description": "Attack a spider.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "spider"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "spider"
+      }
+    }
+  ]
+}

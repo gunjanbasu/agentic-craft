@@ -1,0 +1,20 @@
+{
+  "name": "craft_iron_leggings",
+  "layer": "micro",
+  "description": "Crafts iron leggings using 7 iron ingots.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "iron_leggings"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(iron_leggings)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

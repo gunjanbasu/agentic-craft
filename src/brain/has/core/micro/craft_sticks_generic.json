@@ -1,0 +1,20 @@
+{
+  "name": "craft_sticks_generic",
+  "layer": "micro",
+  "description": "Generic: Crafts sticks from any planks in inventory.",
+  "params": [],
+  "steps": [
+    {
+      "op": "OPEN_INVENTORY"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "craft_stick"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(stick)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

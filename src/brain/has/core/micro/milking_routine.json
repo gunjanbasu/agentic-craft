@@ -1,0 +1,19 @@
+{
+  "name": "milking_routine",
+  "layer": "micro",
+  "description": "Finds a cow, moves to it, and milks it.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_target",
+      "params": {
+        "target": "cow"
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "milk_cow"
+    }
+  ]
+}

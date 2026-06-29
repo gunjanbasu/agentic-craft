@@ -1,0 +1,12 @@
+{
+  "name": "mine_log",
+  "layer": "micro",
+  "description": "Finds a tree and mines one log.",
+  "steps": [
+    { "op": "LOOK_AT", "params": { "target": "any_log" } },
+    { "op": "RUN_NANO", "script": "break_block", "params": { "target": "any_log" } },
+    { "op": "WAIT", "ms": 600 },
+    { "op": "RUN_NANO", "script": "collect_dropped_items" },
+    { "op": "FEEDBACK_GATE", "check": "inventory_contains(any_log)", "on_fail": "RETRY_STEP_0" }
+  ]
+}

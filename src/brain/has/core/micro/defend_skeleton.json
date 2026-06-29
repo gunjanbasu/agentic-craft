@@ -1,0 +1,18 @@
+{
+  "name": "defend_skeleton",
+  "layer": "micro",
+  "description": "Specialized: Defend against skeleton",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "attack_skeleton"
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 500
+      }
+    }
+  ]
+}

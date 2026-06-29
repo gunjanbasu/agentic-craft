@@ -1,0 +1,20 @@
+{
+  "name": "break_torch",
+  "layer": "nano",
+  "description": "Break a torch block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "torch"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "torch"
+      }
+    }
+  ]
+}

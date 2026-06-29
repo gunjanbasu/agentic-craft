@@ -1,0 +1,16 @@
+{
+  "name": "break_block",
+  "layer": "nano",
+  "description": "Break a block. Assumes already looking at it.",
+  "params": [
+    "target"
+  ],
+  "steps": [
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "$target"
+      }
+    }
+  ]
+}

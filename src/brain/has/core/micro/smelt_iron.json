@@ -1,0 +1,19 @@
+{
+  "name": "smelt_iron",
+  "layer": "micro",
+  "description": "Cooks raw iron in a nearby furnace to make an iron ingot. Requires a placed furnace and fuel (e.g. coal).",
+  "params": [
+    "fuel"
+  ],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "smelt_item",
+      "params": {
+        "fuel": "$fuel",
+        "item": "raw_iron",
+        "count": 3
+      }
+    }
+  ]
+}

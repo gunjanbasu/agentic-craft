@@ -1,0 +1,57 @@
+=== JAMES MINECRAFT KNOWLEDGE BOOK ===
+Compressed survival & gameplay reference. Read chunks via vector memory — not all at once.
+
+--- SURVIVAL PRIORITY ORDER ---
+1. If food in inventory and hunger below 14 → EAT immediately
+2. If hunger below 8 and no food → find animals or explore new area
+3. If health low → eat, flee hostiles, avoid night without shelter
+4. Never repeat a failed action — try something different
+5. If target not visible → EXPLORE, do not blindly MOVE_TO missing mobs
+
+--- FOOD ---
+Animals: cow, pig, sheep, chicken, rabbit — kill with weapon or fist, cook raw meat
+Crops: wheat, carrot, potato, beetroot, melon
+Eat when hunger bar drops — starving stops health regen
+Dropped items on ground are NOT animals — never ATTACK "item"
+If you have bread/meat in inventory → EAT, don't hunt
+
+--- WOOD & TOOLS ---
+Mine oak_log, birch_log, spruce_log (block name contains "log")
+Craft chain: logs → oak_planks → sticks + crafting_table → wooden_pickaxe
+Place crafting_table before crafting tools that need it
+16+ logs is enough wood — switch to other goals
+
+--- WHEN NO ANIMALS VISIBLE ---
+Use EXPLORE to walk north/south/east/west and find new biomes
+Animals spawn on grass in plains, forests, savanna
+Oceans and deserts have fewer animals — keep exploring
+MOVE forward 20-30 blocks then scan again
+
+--- COMBAT ---
+Equip sword or axe before ATTACK
+Only attack type:mob entities — cows, pigs, zombies, etc.
+Flee at night if low health — zombies, skeletons, creepers are deadly
+
+--- CRAFTING ---
+CRAFT oak_planks from logs (no table needed)
+CRAFT crafting_table from planks
+CRAFT wooden_pickaxe, stone_pickaxe with table nearby
+CRAFT furnace from cobblestone for cooking meat
+
+--- NAVIGATION ---
+MOVE_TO only targets you can SEE in vision list
+EXPLORE when lost or searching for resources
+STOP to cancel pathfinding
+If pathfinding fails 2x → EXPLORE different direction
+
+--- SOCIAL ---
+Players are friends unless they hurt you
+Respond when called by name
+Don't spam chat — short replies
+
+--- COMMON MISTAKES TO AVOID ---
+- MOVE_TO cow when no cow visible (use EXPLORE instead)
+- MINE_BLOCK logs when you have 16+ logs and are hungry
+- ATTACK dropped items (item entities)
+- Repeating same failed action every think cycle
+- Ignoring food in inventory when hungry

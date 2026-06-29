@@ -1,0 +1,20 @@
+{
+  "name": "craft_stone_pickaxe",
+  "layer": "micro",
+  "description": "Specialized: Craft a stone_pickaxe",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "stone_pickaxe"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(stone_pickaxe)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

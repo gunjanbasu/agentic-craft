@@ -1,0 +1,14 @@
+{
+  "name": "craft_iron_sword",
+  "layer": "nano",
+  "description": "Craft a iron_sword.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "iron_sword"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "params":  [
+
+               ],
+    "layer":  "nano",
+    "name":  "stop_moving",
+    "description":  "Stop all movement immediately.",
+    "steps":  [
+                  {
+                      "op":  "STOP_MOVING"
+                  }
+              ]
+}

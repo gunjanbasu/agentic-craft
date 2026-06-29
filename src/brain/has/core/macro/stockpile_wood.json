@@ -1,0 +1,28 @@
+{
+  "name": "stockpile_wood",
+  "layer": "macro",
+  "description": "Resource: Gathers a large amount of wood.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    }
+  ]
+}

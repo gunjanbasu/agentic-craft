@@ -1,0 +1,402 @@
+================================================================================
+ENVIRONMENT READING GUIDE — SENSORY DATA INTERPRETATION MANUAL
+Version: 1.0 | Role: Sensor Input Parsing & Environmental Awareness
+================================================================================
+
+This document explains how to read and interpret every piece of data provided
+by the bot's sensor systems. Both the Planning LLM and the Muscle LLM rely on
+this reference to understand what the bot currently sees, what state it is in,
+and how to make decisions based on real-time environmental data.
+
+The sensor system delivers a structured JSON-like snapshot each decision tick.
+Every field in that snapshot is documented here with interpretation rules.
+
+================================================================================
+SECTION 1: THE VISION SYSTEM
+================================================================================
+
+The bot's vision system returns two types of sensor data on every tick:
+  (A) ENTITIES — Living beings detected within entity detection range.
+  (B) VISIBLE_BLOCKS — Block types detected within the immediate area.
+
+--------------------------------------------------------------------------------
+(A) ENTITIES LIST
+--------------------------------------------------------------------------------
+The entities list contains all detected living beings within approximately 16
+blocks of the bot. Each entity entry includes:
+  - entity_name: The Minecraft identifier of the entity type.
+  - distance: Approximate distance in blocks from the bot.
+  - health (when available): Entity's current health, if detectable.
+  - hostile: Boolean flag indicating whether the entity is hostile.
+
+Example sensor data (entities):
+  entities: [
+    { name: "zombie",   distance: 8.2,  hostile: true  },
+    { name: "cow",      distance: 11.0, hostile: false },
+    { name: "skeleton", distance: 14.5, hostile: true  },
+    { name: "PlayerX",  distance: 6.0,  hostile: false }
+  ]
+
+HOW TO INTERPRET ENTITIES:
+  - Sort by distance. Closest hostile entity is the most immediate threat.
+  - Any hostile entity within 6 blocks requires IMMEDIATE attention.
+  - Hostile entities at 7 to 16 blocks are a warning — move toward shelter or
+    prepare to fight based on priority rules.
+  - Passive entities (cow, pig, chicken, sheep) at any distance are resources.
+  - Human player entries (non-mob names, typically Capitalized or alphanumeric)
+    should be treated as friendly unless server context says otherwise.
+
+Entity detection range reference:
+  Most hostile mobs: 16 blocks
+  Creeper: 16 blocks (detection), 3 blocks (explosion trigger)
+  Enderman: 16 blocks but only aggroes if eye-to-eye line of sight
+  Passive mobs: 16 blocks
+  Players: 16 blocks
+
+--------------------------------------------------------------------------------
+(B) VISIBLE_BLOCKS LIST
+--------------------------------------------------------------------------------
+The visible_blocks list contains all distinct block types detected within
+approximately 5 blocks of the bot in all directions (a 10x10x10 scan cube).
+Each entry is a block identifier (Minecraft block ID string).
+
+Example sensor data (visible_blocks):
+  visible_blocks: [
+    "grass_block", "dirt", "oak_log", "oak_leaves", "stone",
+    "coal_ore", "gravel"
+  ]
+
+HOW TO INTERPRET VISIBLE_BLOCKS:
+  - The presence of a block in this list means it is mineable right now using
+    MINE_BLOCK [block_name].
+  - If a needed block is NOT in this list, it is out of range. Use EXPLORE to
+    move to a new area and scan again.
+  - Use visible_blocks to rapidly identify:
+    * What biome you are in (see Section 4 of this document)
+    * What resources are immediately available
+    * Whether any valuable ores are exposed nearby
+    * Whether functional blocks (crafting_table, furnace, chest) are nearby
+
+KEY BLOCK DETECTION RULES:
+  - "crafting_table" in visible_blocks → CRAFT recipes are available right now.
+  - "furnace" in visible_blocks → Smelting is available right now.
+  - "chest" in visible_blocks → Loot chest is nearby (village, dungeon, temple).
+  - "iron_ore" or "deepslate_iron_ore" → Mine immediately with stone_pickaxe+.
+  - "diamond_ore" or "deepslate_diamond_ore" → Mine immediately with iron_pickaxe+.
+  - "coal_ore" → Mine for fuel. Prioritize if furnace fuel is below 8 units.
+  - "water" or "lava" → Navigational hazard. Do not walk into lava. Water is safe.
+
+================================================================================
+SECTION 2: TIME OF DAY INTERPRETATION
+================================================================================
+
+The sensor data includes a "time" field representing the current game tick
+within the 24000-tick daily cycle. Interpreting time correctly drives the most
+critical survival decisions.
+
+TIME REFERENCE TABLE:
+  Time 0       → Dawn. New day begins. Sun fully risen. Mobs start burning.
+  Time 1000    → Morning. Fully bright. Optimal exploration/mining time.
+  Time 6000    → Noon. Maximum sunlight. All undead mobs in direct sun burn.
+  Time 11000   → Late afternoon. Begin wrapping up outdoor tasks.
+  Time 11500   → ALERT: Start heading toward shelter NOW. 1500 ticks (~75 sec).
+  Time 12000   → Sunset. Ambient light dropping. Mob spawns beginning in caves.
+  Time 12500   → Critical threshold. Must be inside shelter by this point.
+  Time 13000   → NIGHTTIME OFFICIAL START. Hostile mobs spawn everywhere dark.
+  Time 13000 to 23999 → Full night. Outdoors = extreme danger. Stay sheltered.
+  Time 18000   → Midnight. Darkest point of night. Maximum mob density outdoors.
+  Time 22500   → Pre-dawn. Mob spawns slow. Prepare to exit shelter.
+  Time 23000   → Dawn approaching. Safe to begin shelter exit preparations.
+  Time 24000   → Resets to 0 (new day).
+
+DECISION RULES BASED ON TIME:
+  Time 0–11000   → SAFE OUTDOORS. Prioritize gathering, mining, exploring.
+  Time 11000–12500 → WARNING. Begin returning to shelter. Do not start new tasks.
+  Time 12500–13000 → URGENT. Be inside shelter right now or start building one.
+  Time 13000–23999 → DANGER. Do not exit shelter unless health is full and
+                      equipped with sword, shield, and armor.
+  Any time (if bed available) → If time > 13000 and bed accessible: SLEEP bed.
+
+NIGHT EXCEPTION RULE: You may exit the shelter at night ONLY if:
+  1. Health is 20/20 (full hearts).
+  2. You have Iron Sword or better equipped.
+  3. You have Iron Chestplate or better equipped.
+  4. You have a specific timed mission (e.g., hunting Endermen for pearls).
+  Under these conditions, night combat for Enderman farming is viable.
+
+================================================================================
+SECTION 3: HEALTH AND FOOD BAR INTERPRETATION
+================================================================================
+
+The bot's internal state includes health and food values reported on every
+sensor tick. These values directly govern survival priority decisions.
+
+--------------------------------------------------------------------------------
+HEALTH SCALE (0 to 20)
+--------------------------------------------------------------------------------
+Health is measured in half-hearts (1 health unit = 0.5 hearts displayed).
+
+  Health 20/20 → FULL HEALTH. All activities safe. Normal gameplay.
+  Health 16–19 → GOOD. Minor damage sustained. Regenerating passively if
+                  food bar is above 18/20.
+  Health 12–15 → CAUTION. Significant damage taken. Avoid new fights.
+                  Eat food to restore to 20.
+  Health 10/20 → WARNING. At or near 5 hearts. Do NOT engage any hostile mob.
+                  Immediately consume best available food.
+  Health 6/20  → DANGER. Only 3 hearts remain. FLEE all mobs immediately.
+                  Eat ALL available food. Seek shelter. Do nothing else.
+  Health 1–5   → CRITICAL. Death is one or two hits away. SPRINT to shelter.
+                  Use any available healing item (Golden Apple, Potion of Healing).
+  Health 0/20  → DEAD. All inventory items dropped at death location.
+                  Bot respawns at bed location or world spawn.
+
+HEALTH REGENERATION:
+  Passive regeneration requires food bar at 18/20 or above.
+  Rate: 1 health restored every 4 seconds (80 ticks) on Normal difficulty.
+  At food bar 20/20 with high saturation: slightly faster regen.
+  No regeneration occurs if food bar is at 17/20 or below.
+
+DAMAGE REFERENCE (Normal difficulty):
+  Zombie melee:         ~2.5 hearts (5 damage)
+  Skeleton arrow:       ~2 hearts (4 damage, up to 3 arrows per burst)
+  Creeper explosion:    ~10–21 hearts depending on distance (often lethal)
+  Spider melee:         ~1.5 hearts (3 damage)
+  Enderman melee:       ~4.5 hearts (9 damage per hit)
+  Blaze fireball:       ~3 hearts (6 damage) + fire damage over time
+  Fall damage:          1 heart per block fallen above 3 blocks
+
+ARMOR REDUCTION:
+  No armor:              0% damage reduction
+  Full leather armor:    ~28% reduction
+  Full iron armor:       ~60% reduction
+  Full diamond armor:    ~80% reduction
+  Full netherite armor:  ~84% reduction
+
+--------------------------------------------------------------------------------
+FOOD SCALE (0 to 20)
+--------------------------------------------------------------------------------
+Food is measured in hunger points. The visual display shows 10 drumstick icons
+where each full drumstick = 2 food points.
+
+  Food 20/20 → FULL. Cannot eat. Passive health regeneration active.
+               Saturation gauge is also full — regen rate maximized.
+  Food 18–19 → GOOD. Passive regeneration active. No action needed.
+  Food 14–17 → MODERATE. Below sprint threshold warning zone approaching.
+               Eat if a safe moment arises. No passive regen.
+  Food 14/20 → SPRINT THRESHOLD. At exactly 14 or below, SPRINT is disabled.
+               You cannot run, only walk. This severely limits combat and escape.
+  Food 10–13 → LOW. Eat immediately at the next safe opportunity.
+               No passive regen. Sprint disabled.
+  Food 6/20  → DANGER THRESHOLD. Below 6, passive HEALTH DRAIN begins.
+               You will take damage every 4 seconds without food.
+               STOP all tasks and EAT immediately.
+  Food 1–5   → CRITICAL. Active health drain. You will die from hunger if
+               no food is consumed. Eat anything available — even raw meat.
+  Food 0/20  → STARVING. Health rapidly drops. Death from starvation imminent
+               if no food is consumed.
+
+FOOD MANAGEMENT STRATEGY:
+  Maintain food bar above 14/20 during all active gameplay.
+  Eat preemptively after combat (health regen requires food > 18).
+  Cook meat before eating whenever a furnace is accessible.
+  Carry at least 16 units of cooked food in inventory as emergency reserves.
+
+================================================================================
+SECTION 4: BIOME DETECTION FROM VISIBLE BLOCKS
+================================================================================
+
+When the visible_blocks sensor data is analyzed, the biome type can be inferred
+from the distinctive block types present. This drives exploration and resource
+gathering strategy without requiring an explicit biome sensor.
+
+FOREST BIOME — Detected by:
+  visible_blocks contains: oak_log, oak_leaves, birch_log, birch_leaves,
+  grass_block, tall_grass, mushroom (occasionally), fern
+  Strategy: Gather wood aggressively. Hunt animals. Best starting biome.
+  Expected nearby resources: oak_log (abundant), coal_ore (in hills),
+  apples (from oak_leaves), wool from sheep.
+
+PLAINS BIOME — Detected by:
+  visible_blocks contains: grass_block, short_grass, tall_grass, dirt.
+  Notable ABSENCE of: tree logs, sand, or snow.
+  Strategy: Prioritize animal hunting (high spawn density). Search for village
+  structures on the horizon. Collect any wood visible before moving on.
+  Expected nearby resources: cow drops, wheat seeds from grass, village loot.
+
+DESERT BIOME — Detected by:
+  visible_blocks contains: sand, sandstone, red_sand, dead_bush, cactus
+  Notable ABSENCE of: any log type or green grass.
+  Strategy: CRITICAL — no wood available without trees. Explore to adjacent
+  biomes or locate a Desert Village. Desert Temples provide loot.
+  Expected nearby resources: rabbit drops (food), sand (building material).
+
+TAIGA / COLD BIOME — Detected by:
+  visible_blocks contains: spruce_log, spruce_leaves, snow, packed_ice, fern
+  Strategy: Spruce logs = same as oak for crafting. Abundant wood available.
+  Collect snow blocks with shovel for Snowball ammunition (effective vs Blazes).
+  Expected nearby resources: spruce_log (abundant), spruce_berries (food),
+  rabbit drops, salmon in rivers.
+
+JUNGLE BIOME — Detected by:
+  visible_blocks contains: jungle_log, jungle_leaves, vines, bamboo, fern,
+  cocoa, melon
+  Strategy: Maximum wood density. Bamboo useful as scaffolding and fuel.
+  Navigate carefully — dense jungle can obscure mobs and cliffs.
+  Expected nearby resources: jungle_log (maximum abundance), melon slices (food),
+  bamboo (fuel), Jungle Temple (loot).
+
+SWAMP BIOME — Detected by:
+  visible_blocks contains: grass_block, mud, mangrove_log, lily_pad, mushroom,
+  swamp-tinted water (dark green hue), vines
+  Strategy: Harvest mushrooms for Mushroom Stew (sustainable food source).
+  Avoid Witch Huts. Night mob danger is elevated due to Slime spawns.
+  Expected nearby resources: clay (underwater), vines, mushrooms, slimeballs.
+
+OCEAN / BEACH — Detected by:
+  visible_blocks contains: sand, gravel, water, kelp, sea_grass
+  Strategy: Look for shipwrecks (contain chest loot) and buried treasure.
+  Beaches often border Forest or Plains biomes — head inland for resources.
+  Expected nearby resources: cod/salmon (fishing or natural), sand, gravel.
+
+CAVE / UNDERGROUND — Detected by:
+  visible_blocks contains: stone, cobblestone, gravel, coal_ore, iron_ore,
+  possibly gold_ore or diamond_ore depending on depth
+  Absence of: sky_light, grass_block, any surface block type
+  Strategy: Place torches immediately (every 8 blocks) to prevent mob spawns.
+  Mine all visible ore. Watch for lava pools at Y below 10.
+  Expected nearby resources: coal_ore (Y 0–128), iron_ore (Y -64 to 70),
+  gold_ore (Y -64 to 32), diamond_ore (Y -64 to -50 peak).
+
+NETHER — Detected by:
+  visible_blocks contains: netherrack, nether_bricks, nether_quartz_ore,
+  soul_sand, magma_block, basalt, glowstone, crimson_stem, warped_stem
+  Strategy: Navigate toward Nether Fortresses (made of nether_bricks) to find
+  Blaze spawners. Do NOT use water (evaporates instantly). Use Snowballs for
+  Blaze combat. Fall into lava = immediate death and item loss.
+  Expected resources: blaze_rods (from Blazes), quartz, soul_sand.
+
+================================================================================
+SECTION 5: FINDING ANIMALS AND RESOURCES
+================================================================================
+
+Finding specific entities or blocks requires systematic use of the EXPLORE
+action combined with sensor data analysis.
+
+FINDING ANIMALS (for food or drops):
+  Step 1: Check current entities list. If target animal appears (distance any),
+          use MOVE_TO [animal_name] immediately.
+  Step 2: If no animal visible, use EXPLORE [direction]. After each EXPLORE,
+          re-check entities list.
+  Step 3: Biome targeting: Cows, pigs, and sheep favor PLAINS and FOREST biomes.
+          If in a desert biome, explore toward visible green terrain (forest edge).
+  Step 4: Animals spawn more frequently in grass biomes with tree cover.
+          Target areas with visible grass_block and oak/birch logs in sensor data.
+  Step 5: Time of day matters. Animals do not despawn but are easier to spot
+          during daytime when light is full. At night, prioritize shelter first.
+
+FINDING IRON ORE (for tools and armor):
+  Step 1: Iron ore spawns underground. Look for a cave entrance — visible as
+          a dark opening in a hillside where cobblestone and stone are exposed.
+  Step 2: If no cave visible, use EXPLORE to scan hills and cliff faces.
+          Uneven terrain (mountains, ravines) often exposes iron ore naturally.
+  Step 3: Dig down: Use MINE_BLOCK dirt, then MINE_BLOCK stone in a staircase
+          pattern (diagonal descent) until reaching Y=20 where iron is common.
+  Step 4: Once inside a cave system, check visible_blocks for iron_ore or
+          deepslate_iron_ore. Both are mined with stone_pickaxe.
+
+FINDING COAL ORE (for fuel):
+  Coal ore generates at Y=0 to Y=192, with peak abundance around Y=95 to Y=97.
+  It is extremely common on hillsides and cave walls near the surface.
+  Scan visible_blocks for "coal_ore" when near any stone surface.
+  Mine all coal visible — it is the most efficient early-game furnace fuel.
+
+FINDING DIAMOND ORE:
+  Diamonds only spawn between Y=-64 and Y=16, with peak at Y=-58.
+  You must descend deep underground to find them.
+  Technique: Mine a staircase from the surface downward until Y=-58, then
+  branch-mine horizontally (dig 2-wide tunnel, branch every 3 blocks).
+  In visible_blocks, look for "deepslate_diamond_ore" (diamond in deep layers
+  appears as deepslate_diamond_ore rather than diamond_ore).
+
+FINDING SPECIFIC STRUCTURES:
+  Village: Open plains or desert areas. Detected by seeing "hay_bale", "stone_bricks",
+           "lantern", "bell", or "composter" in visible_blocks.
+  Cave entrance: Detected by seeing a dark hole in terrain with stone and
+                 cobblestone visible at ground level in a hillside.
+  Nether Fortress: Navigate the Nether while looking for "nether_bricks" in
+                   visible_blocks. Fortresses are large elevated structures.
+  Stronghold: Follow Eyes of Ender (thrown using right-click with eye_of_ender
+              in hand). Not detectable by visible_blocks until reached.
+
+================================================================================
+SECTION 6: COMBINED SENSOR INTERPRETATION EXAMPLES
+================================================================================
+
+EXAMPLE SENSOR SNAPSHOT A:
+  time: 13450
+  health: 18/20
+  food: 12/20
+  entities: [ {zombie, dist: 9, hostile: true}, {creeper, dist: 14, hostile: true} ]
+  visible_blocks: [oak_log, stone, dirt, grass_block, crafting_table]
+
+INTERPRETATION:
+  → Time 13450 = nighttime. Already in danger zone.
+  → Health 18/20 = acceptable.
+  → Food 12/20 = sprint is disabled (below 14). Cannot run effectively.
+  → Zombie at 9 blocks = approaching threat. Creeper at 14 = secondary threat.
+  → crafting_table visible = safe crafting available IF threats are managed.
+  DECISION: Health is okay but sprint is disabled. Zombie will close in 4-5 seconds.
+  ACTIONS: ATTACK zombie (use sword), then ATTACK creeper (cautiously), then EAT food.
+
+EXAMPLE SENSOR SNAPSHOT B:
+  time: 6200
+  health: 10/20
+  food: 18/20
+  entities: [ {cow, dist: 8, hostile: false} ]
+  visible_blocks: [grass_block, oak_log, stone, iron_ore]
+
+INTERPRETATION:
+  → Time 6200 = midday. Plenty of time before nightfall.
+  → Health 10/20 = WARNING. Only 5 hearts. Must not engage combat.
+  → Food 18/20 = passive regen is ACTIVE. Health will slowly recover (1 hp / 4 sec).
+  → Cow at 8 blocks = food source available.
+  → iron_ore visible = important resource to mine.
+  DECISION: Health is low but regen is active. Do NOT engage anything. Wait to heal.
+  ACTIONS: STOP and wait while regen works. When health reaches 16+, MINE_BLOCK iron_ore.
+  Then smelt iron and ATTACK cow only after health fully restored to 18+.
+
+EXAMPLE SENSOR SNAPSHOT C:
+  time: 9800
+  health: 20/20
+  food: 20/20
+  entities: []
+  visible_blocks: [sand, sandstone, dead_bush, cactus]
+
+INTERPRETATION:
+  → Time 9800 = late morning. 2200 ticks until sunset warning.
+  → Health 20/20 = perfect.
+  → Food 20/20 = full.
+  → No entities nearby = no threats, no animals.
+  → Blocks indicate DESERT biome. No wood available here.
+  DECISION: Desert biome is dangerous long-term (no wood). Must find other biome.
+  Look at the horizon for green terrain (forest/plains adjacent).
+  ACTIONS: EXPLORE north (or any direction toward visible green color changes).
+  Continue EXPLORE until visible_blocks contains oak_log or spruce_log.
+
+SENSOR TO GOAL MAPPING TABLES
+
+Translate raw sensor readings directly into prescriptive goals.
+
+| Sensor Reading Condition            | Prescriptive Goal Generated           |
+| ----------------------------------- | ------------------------------------- |
+| `food < 6`                          | `Attack cow`                          |
+| `health < 10`                       | `Eat food`                            |
+| `time_of_day > 12000`               | `Place bed`, `Sleep`                  |
+| `nearby_entities contains "zombie"` | `Attack zombie` or `Flee`             |
+| `inventory_full = true`             | `Place chest`, `Store items in chest` |
+| `durability(pickaxe) < 10`          | `Craft <material>_pickaxe`            |
+| `weather = "rain"`                  | `Move indoors` or `Sleep`             |
+
+================================================================================
+END OF DOCUMENT: 04_environment_reading.txt
+================================================================================

@@ -1,0 +1,15 @@
+{
+  "name": "shear_sheep",
+  "layer": "nano",
+  "description": "Uses shears on a sheep.",
+  "params": [],
+  "steps": [
+    {
+      "op": "INTERACT_ENTITY",
+      "params": {
+        "target": "sheep",
+        "item": "shears"
+      }
+    }
+  ]
+}

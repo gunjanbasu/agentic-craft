@@ -1,0 +1,36 @@
+{
+  "name": "gear_up_iron",
+  "layer": "macro",
+  "description": "Tech Tree: Progresses to the iron age by mining iron and smelting it into ingots.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_iron_ore"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_coal_ore"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_furnace"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "smelt_iron",
+      "params": {
+        "fuel": "coal"
+      }
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_iron_pickaxe"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(iron_pickaxe)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

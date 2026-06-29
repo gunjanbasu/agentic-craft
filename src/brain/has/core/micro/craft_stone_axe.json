@@ -1,0 +1,20 @@
+{
+  "name": "craft_stone_axe",
+  "layer": "micro",
+  "description": "Specialized: Craft a stone_axe",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "stone_axe"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(stone_axe)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

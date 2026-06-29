@@ -1,0 +1,16 @@
+{
+  "name": "cook_meat",
+  "layer": "micro",
+  "description": "Cooks raw meat in a nearby furnace. Requires a placed furnace and fuel (e.g. coal, oak_planks).",
+  "params": ["fuel", "meat_type"],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "smelt_item",
+      "params": {
+        "fuel": "$fuel",
+        "item": "$meat_type"
+      }
+    }
+  ]
+}

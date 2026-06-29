@@ -1,0 +1,37 @@
+{
+  "name": "gear_up_wood",
+  "layer": "macro",
+  "description": "Tech Tree: Progresses to the wooden age by gathering wood, crafting a table, and making a wooden pickaxe.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_wood"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_planks_generic"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_sticks_generic"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_crafting_table"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_crafting_table"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_wooden_pickaxe"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(wooden_pickaxe)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

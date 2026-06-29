@@ -1,0 +1,20 @@
+{
+  "name": "craft_iron_helmet",
+  "layer": "micro",
+  "description": "Crafts an iron helmet using 5 iron ingots.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "iron_helmet"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(iron_helmet)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

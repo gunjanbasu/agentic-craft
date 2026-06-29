@@ -1,0 +1,14 @@
+{
+  "name": "move_to_diamond_ore",
+  "layer": "nano",
+  "description": "Move closer to diamond_ore.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "diamond_ore"
+      }
+    }
+  ]
+}

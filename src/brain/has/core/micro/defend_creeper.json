@@ -1,0 +1,18 @@
+{
+  "name": "defend_creeper",
+  "layer": "micro",
+  "description": "Specialized: Defend against creeper",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "attack_creeper"
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 500
+      }
+    }
+  ]
+}

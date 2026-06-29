@@ -1,0 +1,10 @@
+logs/
+node_modules/
+.env
+qdrant_storage/
+spatial.db
+data/lancedb_instincts/
+data/lancedb_values/
+# Ignore AI-generated sandbox scripts and memory
+src/brain/has/sandbox/**/*.json
+src/brain/has/sandbox/memory/*

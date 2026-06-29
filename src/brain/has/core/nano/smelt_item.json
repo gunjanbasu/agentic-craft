@@ -1,0 +1,15 @@
+{
+  "name": "smelt_item",
+  "layer": "nano",
+  "description": "Places fuel and an item into a nearby furnace and waits for it to smelt.",
+  "params": ["fuel", "item"],
+  "steps": [
+    {
+      "op": "SMELT_ITEM",
+      "params": {
+        "fuel": "$fuel",
+        "item": "$item"
+      }
+    }
+  ]
+}

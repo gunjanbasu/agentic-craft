@@ -1,0 +1,21 @@
+{
+  "name": "mine_wood",
+  "layer": "micro",
+  "description": "Generic: Finds any log and mines it.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_any_log"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_any_log"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(any_log)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "craft_recipe",
+  "layer": "nano",
+  "description": "Craft an item using the inventory grid",
+  "params": [
+    "item"
+  ],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "$item"
+      }
+    }
+  ]
+}

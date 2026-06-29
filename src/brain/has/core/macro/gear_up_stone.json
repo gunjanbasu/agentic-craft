@@ -1,0 +1,41 @@
+{
+  "name": "gear_up_stone",
+  "layer": "macro",
+  "description": "Tech Tree: Progresses to the stone age by mining stone, making a furnace, and crafting stone tools.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_stone_type"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_stone_type"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "mine_stone_type"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_stone_pickaxe"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_stone_sword"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "craft_furnace"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_furnace"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(stone_pickaxe)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

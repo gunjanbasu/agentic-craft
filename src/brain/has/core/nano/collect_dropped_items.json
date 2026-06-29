@@ -1,0 +1,14 @@
+{
+  "name": "collect_dropped_items",
+  "layer": "nano",
+  "description": "Scans the immediate area for any dropped items and walks to them to pick them up.",
+  "params": [],
+  "steps": [
+    {
+      "op": "COLLECT_DROPPED_ITEMS",
+      "params": {
+        "radius": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "move_to_furnace",
+  "layer": "nano",
+  "description": "Move closer to furnace.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "furnace"
+      }
+    }
+  ]
+}

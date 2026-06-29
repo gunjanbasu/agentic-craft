@@ -1,0 +1,12 @@
+{
+  "name": "explore_direction",
+  "layer": "nano",
+  "description": "Moves forward randomly for 3 seconds to explore the area.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EXPLORE_DIRECTION",
+      "duration": 3000
+    }
+  ]
+}

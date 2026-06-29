@@ -1,0 +1,36 @@
+brain:
+  instinct_delay_ms: 100
+  cycle_breath_ms: 350        # Pause between think→execute cycles (brain stays hot)
+  deep_gut_ms: 25000          # Deep LLM reads conscious stream every 25s
+  heavy_reasoning_cooldown: 6000
+
+# Personality dials — 0.0 to 1.0
+# Change these to give James a different personality without touching code.
+weights:
+  aggression: 0.5
+  curiosity: 0.8
+  fear: 0.4
+  chattiness: 0.8
+
+emotions:
+  passive:
+    # Triggered by external events (getting hit, eating, talking to players)
+    happiness: 0.5
+    sadness: 0.0
+    fear: 0.7
+    anger: 0.2
+  active:
+    # Driven by internal reflection on past events — slower changing
+    ego: 0.8
+    aggression: 0.5
+    envy: 0.4
+    pride: 0.6
+    wrath: 0.3
+    gluttony: 0.5
+    lust: 0.1
+    curiosity: 0.6
+    chattiness: 0.8
+  rare:
+    # Rarely triggered — require specific sustained conditions
+    anxiety: 0.1
+    depression: 0.0

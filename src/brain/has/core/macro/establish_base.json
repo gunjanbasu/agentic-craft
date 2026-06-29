@@ -1,0 +1,24 @@
+{
+  "name": "establish_base",
+  "layer": "macro",
+  "description": "Finds a spot, builds basic utilities, and sleeps.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "place_crafting_table"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_furnace"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_torch"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "sleep_in_bed"
+    }
+  ]
+}

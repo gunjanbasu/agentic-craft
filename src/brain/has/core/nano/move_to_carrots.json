@@ -1,0 +1,14 @@
+{
+  "name": "move_to_carrots",
+  "layer": "nano",
+  "description": "Move closer to carrots.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "carrots"
+      }
+    }
+  ]
+}

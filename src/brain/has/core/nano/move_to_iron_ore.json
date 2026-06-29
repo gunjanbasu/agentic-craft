@@ -1,0 +1,14 @@
+{
+  "name": "move_to_iron_ore",
+  "layer": "nano",
+  "description": "Move closer to iron_ore.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "iron_ore"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "attack_zombie",
+  "layer": "nano",
+  "description": "Attack a zombie.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "zombie"
+      }
+    },
+    {
+      "op": "ATTACK_ENTITY",
+      "params": {
+        "target": "zombie"
+      }
+    }
+  ]
+}

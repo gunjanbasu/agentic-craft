@@ -1,0 +1,16 @@
+{
+  "name": "look_at",
+  "layer": "nano",
+  "description": "Look at a specific block type",
+  "params": [
+    "target"
+  ],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "$target"
+      }
+    }
+  ]
+}

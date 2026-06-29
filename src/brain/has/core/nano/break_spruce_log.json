@@ -1,0 +1,20 @@
+{
+  "name": "break_spruce_log",
+  "layer": "nano",
+  "description": "Break a spruce_log block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "spruce_log"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "spruce_log"
+      }
+    }
+  ]
+}

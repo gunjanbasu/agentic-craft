@@ -1,0 +1,14 @@
+{
+  "name": "craft_iron_pickaxe",
+  "layer": "nano",
+  "description": "Craft a iron_pickaxe.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "iron_pickaxe"
+      }
+    }
+  ]
+}

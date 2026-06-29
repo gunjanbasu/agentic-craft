@@ -1,0 +1,16 @@
+{
+    "params":  [
+
+               ],
+    "layer":  "nano",
+    "name":  "sprint_forward",
+    "description":  "Sprint forward for 3 seconds.",
+    "steps":  [
+                  {
+                      "params":  {
+                                     "ms":  3000
+                                 },
+                      "op":  "SPRINT"
+                  }
+              ]
+}

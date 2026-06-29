@@ -1,0 +1,14 @@
+{
+  "name": "move_to_gravel",
+  "layer": "nano",
+  "description": "Move closer to gravel.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "gravel"
+      }
+    }
+  ]
+}

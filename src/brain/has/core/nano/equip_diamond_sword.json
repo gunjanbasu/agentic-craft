@@ -1,0 +1,14 @@
+{
+  "name": "equip_diamond_sword",
+  "layer": "nano",
+  "description": "Equip diamond_sword to your hand.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EQUIP_ITEM",
+      "params": {
+        "item": "diamond_sword"
+      }
+    }
+  ]
+}

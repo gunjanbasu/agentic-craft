@@ -1,0 +1,14 @@
+{
+  "name": "move_to_birch_log",
+  "layer": "nano",
+  "description": "Move closer to birch_log.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "birch_log"
+      }
+    }
+  ]
+}

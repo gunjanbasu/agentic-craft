@@ -1,0 +1,372 @@
+
+================================================================================
+MINECRAFT CRAFTING TECH TREE — COMPLETE PROGRESSION LADDER
+Version: 1.0 | Role: Crafting Reference for Planning & Execution LLMs
+================================================================================
+
+This document covers the full crafting progression from a bare-handed spawn to
+end-game equipment. Every recipe listed here is exact and matches vanilla
+Minecraft 1.20+ mechanics. Use this document to determine which items to craft
+next and what raw materials are required.
+
+CRITICAL RULE: ALWAYS convert raw logs into planks BEFORE crafting any plank-
+based item. Logs cannot be placed directly in crafting recipes that call for
+planks. The conversion is: 1 Log = 4 Planks (crafted in any slot of any grid).
+
+================================================================================
+SECTION 1: WOOD AGE — THE FOUNDATION
+================================================================================
+
+All wood-type logs (oak_log, birch_log, spruce_log, jungle_log, acacia_log,
+dark_oak_log, mangrove_log, cherry_log) are interchangeable in every recipe
+that uses planks. The crafting output will match the log type used (e.g.,
+oak_log produces oak_planks, spruce_log produces spruce_planks) but all plank
+types are functionally identical for tool and structure crafting.
+
+--------------------------------------------------------------------------------
+RECIPE: Planks (Oak, Birch, Spruce, Jungle, Acacia, Dark Oak, etc.)
+--------------------------------------------------------------------------------
+Grid Layout (2x2 or anywhere in crafting grid):
+  [oak_log]
+Output: 4 oak_planks
+Crafting Surface Required: None (inventory 2x2 works)
+Notes: This is the FIRST craft you must perform. Do it immediately upon
+obtaining any log. You need planks to make sticks, and sticks to make tools.
+
+--------------------------------------------------------------------------------
+RECIPE: Stick
+--------------------------------------------------------------------------------
+Grid Layout (vertical 2-stack):
+  [oak_planks]
+  [oak_planks]
+Output: 4 sticks
+Crafting Surface Required: None (inventory 2x2 works)
+Notes: Sticks are the handle component for every tool, sword, bow, and torch.
+Always maintain a surplus of sticks in your inventory.
+
+--------------------------------------------------------------------------------
+RECIPE: Crafting Table
+--------------------------------------------------------------------------------
+Grid Layout (2x2 filled):
+  [oak_planks][oak_planks]
+  [oak_planks][oak_planks]
+Output: 1 crafting_table
+Crafting Surface Required: None (inventory 2x2 works)
+Notes: The Crafting Table unlocks the full 3x3 crafting grid. Without it, you
+cannot craft tools, weapons, armor, or most complex items. Place this as the
+SECOND action after converting your first logs to planks.
+
+--------------------------------------------------------------------------------
+RECIPE: Wooden Pickaxe
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [oak_planks][oak_planks][oak_planks]
+  [    empty  ][  stick  ][   empty  ]
+  [    empty  ][  stick  ][   empty  ]
+Output: 1 wooden_pickaxe
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: The Wooden Pickaxe is essential for mining stone and coal. It CANNOT mine
+iron ore (iron_ore requires Stone Pickaxe tier or above). Durability is 59 uses.
+
+--------------------------------------------------------------------------------
+RECIPE: Wooden Axe
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [oak_planks][oak_planks][  empty  ]
+  [oak_planks][  stick   ][  empty  ]
+  [  empty   ][  stick   ][  empty  ]
+Output: 1 wooden_axe
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Wooden Axe chops trees faster than bare hands. Also deals 7 damage
+(3.5 hearts) per hit against mobs — better damage than Wooden Sword (4 damage)
+but with a slower attack speed.
+
+--------------------------------------------------------------------------------
+RECIPE: Wooden Sword
+--------------------------------------------------------------------------------
+Grid Layout (3x3 or 2x2):
+  [oak_planks]
+  [oak_planks]
+  [  stick   ]
+Output: 1 wooden_sword
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Wooden Sword deals 4 damage per hit (2 hearts). Better than bare hands
+(1 damage). Craft this as a defensive option on Day 1 if time allows. Replace
+with Stone Sword as soon as cobblestone is available.
+
+================================================================================
+SECTION 2: STONE AGE — COBBLESTONE TOOLS
+================================================================================
+
+Cobblestone is obtained by mining stone with any pickaxe. Stone itself turns
+into cobblestone when broken without Silk Touch enchantment. Cobblestone is
+more durable than wood for tools and is required for the Furnace recipe.
+
+--------------------------------------------------------------------------------
+RECIPE: Furnace
+--------------------------------------------------------------------------------
+Grid Layout (3x3 — hollow square):
+  [cobblestone][cobblestone][cobblestone]
+  [cobblestone][   empty   ][cobblestone]
+  [cobblestone][cobblestone][cobblestone]
+Output: 1 furnace
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: The Furnace is the smelting engine of early Minecraft. Required for
+smelting iron ore into iron ingots, cooking raw meat into cooked food, and
+producing charcoal from logs. Place it on solid ground and right-click to open
+the smelting interface. Top slot = item to smelt. Bottom slot = fuel.
+
+FURNACE FUEL EFFICIENCY GUIDE:
+  1 wooden_plank = 1.5 items smelted
+  1 stick        = 0.5 items smelted
+  1 log          = 1.5 items smelted
+  1 coal         = 8 items smelted     (most efficient early-game fuel)
+  1 charcoal     = 8 items smelted     (crafted by smelting a log in furnace)
+  1 lava_bucket  = 100 items smelted   (best fuel in the game)
+
+--------------------------------------------------------------------------------
+RECIPE: Stone Pickaxe
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [cobblestone][cobblestone][cobblestone]
+  [   empty   ][   stick   ][   empty   ]
+  [   empty   ][   stick   ][   empty   ]
+Output: 1 stone_pickaxe
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Stone Pickaxe is the minimum required tier to mine iron_ore and lapis_ore.
+It mines stone-type blocks roughly twice as fast as Wooden Pickaxe. Durability
+is 131 uses. Craft this IMMEDIATELY after getting your first cobblestone.
+
+--------------------------------------------------------------------------------
+RECIPE: Stone Axe
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [cobblestone][cobblestone][  empty  ]
+  [cobblestone][  stick    ][  empty  ]
+  [   empty   ][  stick    ][  empty  ]
+Output: 1 stone_axe
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Stone Axe chops wood faster and deals 9 damage per hit (4.5 hearts).
+It is actually stronger than a Stone Sword for combat but slower to attack.
+
+--------------------------------------------------------------------------------
+RECIPE: Stone Sword
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [cobblestone]
+  [cobblestone]
+  [  stick    ]
+Output: 1 stone_sword
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Stone Sword deals 5 damage per hit (2.5 hearts) with faster attack speed
+than axes. This is your primary melee weapon until iron becomes available.
+Craft this on Day 1 or early Day 2 and keep it in your hotbar slot 1.
+
+================================================================================
+SECTION 3: IRON AGE — SMELTED METAL TOOLS
+================================================================================
+
+Iron requires a two-step process: mine iron_ore (any stone, deepslate, or raw
+iron block variant) using a Stone Pickaxe, then smelt it in a Furnace.
+
+SMELTING RECIPE: Iron Ingot
+  Input: 1 raw_iron (or iron_ore block with Silk Touch)
+  Fuel: any valid fuel source
+  Output: 1 iron_ingot
+  Time: 10 seconds per item (200 ticks)
+  Notes: Collect enough iron_ore for both tools and armor. A full set of Iron
+  Armor requires 24 iron ingots. Iron Pickaxe requires 3 iron ingots.
+
+--------------------------------------------------------------------------------
+RECIPE: Iron Pickaxe
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [iron_ingot][iron_ingot][iron_ingot]
+  [  empty   ][  stick   ][  empty   ]
+  [  empty   ][  stick   ][  empty   ]
+Output: 1 iron_pickaxe
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Iron Pickaxe is the minimum required tier to mine gold_ore, redstone_ore,
+and diamond_ore. Durability is 250 uses. This is the single most critical
+crafting upgrade in the early game. Prioritize it above all other iron crafts.
+
+--------------------------------------------------------------------------------
+RECIPE: Iron Axe
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [iron_ingot][iron_ingot][  empty  ]
+  [iron_ingot][  stick   ][  empty  ]
+  [  empty   ][  stick   ][  empty  ]
+Output: 1 iron_axe
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Iron Axe deals 9 damage per hit. Useful for combat and for quickly
+felling trees when exploring or gathering.
+
+--------------------------------------------------------------------------------
+RECIPE: Iron Sword
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [iron_ingot]
+  [iron_ingot]
+  [  stick   ]
+Output: 1 iron_sword
+Crafting Surface Required: Crafting Table (3x3 grid)
+Notes: Iron Sword deals 6 damage per hit (3 hearts). Dramatically better than
+Stone Sword for mob combat. Craft after Iron Pickaxe and before Iron Armor.
+
+--------------------------------------------------------------------------------
+RECIPE: Iron Armor — Full Set
+--------------------------------------------------------------------------------
+Iron Helmet (5 iron ingots):
+  [iron_ingot][iron_ingot][iron_ingot]
+  [iron_ingot][  empty   ][iron_ingot]
+  [  empty   ][  empty   ][  empty   ]
+
+Iron Chestplate (8 iron ingots):
+  [iron_ingot][  empty   ][iron_ingot]
+  [iron_ingot][iron_ingot][iron_ingot]
+  [iron_ingot][iron_ingot][iron_ingot]
+
+Iron Leggings (7 iron ingots):
+  [iron_ingot][iron_ingot][iron_ingot]
+  [iron_ingot][  empty   ][iron_ingot]
+  [iron_ingot][  empty   ][iron_ingot]
+
+Iron Boots (4 iron ingots):
+  [iron_ingot][  empty   ][iron_ingot]
+  [iron_ingot][  empty   ][iron_ingot]
+
+Full set cost: 24 iron ingots total.
+Armor value: Full Iron Armor provides 15 armor points, reducing damage by ~60%.
+
+================================================================================
+SECTION 4: FOOD CHAIN — COOKING AND NUTRITION
+================================================================================
+
+Food management is critical to survival. Cooked food restores far more hunger
+and saturation than raw food. Always cook meat before eating when possible.
+
+FURNACE COOKING RECIPES:
+  raw_beef        + fuel → cooked_beef        (Steak: restores 4 hunger bars)
+  raw_porkchop    + fuel → cooked_porkchop    (restores 4 hunger bars)
+  raw_chicken     + fuel → cooked_chicken     (restores 3 hunger bars)
+  raw_mutton      + fuel → cooked_mutton      (restores 3 hunger bars)
+  raw_rabbit      + fuel → cooked_rabbit      (restores 2.5 hunger bars)
+  raw_salmon      + fuel → cooked_salmon      (restores 3 hunger bars)
+  raw_cod         + fuel → cooked_cod         (restores 2.5 hunger bars)
+  potato          + fuel → baked_potato       (restores 2.5 hunger bars)
+
+RAW FOOD PENALTIES: Raw chicken has a 30% chance to inflict Food Poisoning
+(Hunger status effect, rapidly drains food bar). Raw beef and porkchop do not
+cause Food Poisoning but restore significantly less saturation than cooked.
+
+CRAFTED FOOD RECIPES:
+  Bread: 3 wheat in a horizontal row → 1 bread (restores 2.5 hunger bars)
+  Cookie: 2 wheat + 1 cocoa_beans in a row → 8 cookies (0.5 bars each)
+  Pumpkin Pie: pumpkin + sugar + egg arranged in row → 1 pumpkin_pie (4 bars)
+  Golden Apple: 8 gold ingots surrounding 1 apple → 1 golden_apple (heals
+    and grants Absorption + Regeneration 2 for a brief period)
+  Mushroom Stew: 1 red_mushroom + 1 brown_mushroom + 1 bowl → 1 mushroom_stew
+    (restores 3 hunger bars, bowl is reusable by refilling)
+
+================================================================================
+SECTION 5: COMBAT AND RANGED WEAPONS
+================================================================================
+
+--------------------------------------------------------------------------------
+RECIPE: Bow
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [  empty   ][  stick ][string]
+  [  stick   ][  empty ][string]
+  [  empty   ][  stick ][string]
+Output: 1 bow
+Crafting Surface Required: Crafting Table (3x3 grid)
+Materials needed: 3 sticks, 3 string
+String source: Killed Spiders (1–2 String per Spider), or cobwebs (with Shears).
+Notes: The Bow is essential for ranged combat. Effective against Creepers (safe
+distance kill), Skeletons (ranged duels), Blazes, and the Ender Dragon. A fully
+charged Bow shot deals up to 9 damage (4.5 hearts). Charge by holding right-
+click for 1 full second.
+
+--------------------------------------------------------------------------------
+RECIPE: Arrow
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [  flint  ]
+  [ stick   ]
+  [feathers ]
+Output: 4 arrows
+Crafting Surface Required: Crafting Table (3x3 grid)
+Materials: 1 flint + 1 stick + 1 feather per 4 arrows.
+Flint source: Mining gravel blocks (10% drop rate per block).
+Feather source: Killed Chickens (0–2 feathers per kill).
+Notes: Maintain a stock of at least 64 arrows before any major combat encounter.
+Skeletons sometimes drop Arrows directly, supplementing your supply.
+
+--------------------------------------------------------------------------------
+RECIPE: Shield
+--------------------------------------------------------------------------------
+Grid Layout (3x3):
+  [oak_planks][iron_ingot][oak_planks]
+  [oak_planks][oak_planks][oak_planks]
+  [  empty   ][oak_planks][  empty   ]
+Output: 1 shield
+Crafting Surface Required: Crafting Table (3x3 grid)
+Materials: 6 oak planks + 1 iron ingot.
+Notes: The Shield is one of the most effective defensive tools in the game.
+Right-clicking (blocking) with a Shield reduces all frontal damage to zero.
+Completely blocks Arrow hits, Creeper explosions (partial), and melee attacks.
+A Shield in the off-hand with a sword in the main hand is the optimal loadout
+for most combat scenarios from Day 2 onward.
+
+================================================================================
+SECTION 6: CRAFTING PROGRESSION CHEAT SHEET
+================================================================================
+
+This is the recommended linear crafting order from spawn. Follow this sequence:
+
+STEP  1: Mine 8+ oak logs with bare hands.
+STEP  2: CRAFT oak_planks (1 log → 4 planks). Do this immediately.
+STEP  3: CRAFT sticks (2 planks → 4 sticks).
+STEP  4: CRAFT crafting_table (4 planks in 2x2).
+STEP  5: PLACE crafting_table on the ground.
+STEP  6: CRAFT wooden_pickaxe (3 planks + 2 sticks, at crafting_table).
+STEP  7: MINE 15+ cobblestone using wooden_pickaxe.
+STEP  8: CRAFT furnace (8 cobblestone at crafting_table).
+STEP  9: CRAFT stone_pickaxe (3 cobblestone + 2 sticks at crafting_table).
+STEP 10: CRAFT stone_sword (2 cobblestone + 1 stick at crafting_table).
+STEP 11: MINE 10+ coal_ore using stone_pickaxe (coal used for furnace fuel).
+STEP 12: HUNT 2+ animals. SMELT raw meat in furnace using coal. EAT cooked food.
+STEP 13: MINE 20+ iron_ore using stone_pickaxe in caves or exposed rock faces.
+STEP 14: SMELT all raw_iron in furnace (coal as fuel).
+STEP 15: CRAFT iron_pickaxe first (3 iron ingots + 2 sticks).
+STEP 16: CRAFT iron_sword (2 iron ingots + 1 stick).
+STEP 17: CRAFT iron_chestplate (8 iron ingots).
+STEP 18: CRAFT bow (3 sticks + 3 string from spiders).
+STEP 19: CRAFT shield (6 planks + 1 iron ingot).
+STEP 20: MINE deep caves using iron_pickaxe for diamond_ore at Y=-58.
+STEP 21: CRAFT diamond_pickaxe (3 diamonds + 2 sticks).
+STEP 22: CRAFT diamond_sword (2 diamonds + 1 stick).
+STEP 23: BUILD Nether Portal using obsidian (mined with diamond_pickaxe).
+STEP 24: In Nether — CRAFT blaze_powder from blaze_rods.
+STEP 25: CRAFT eyes_of_ender (blaze_powder + ender_pearl). Repeat 12+ times.
+STEP 26: FIND Stronghold by following thrown eyes_of_ender.
+STEP 27: ACTIVATE End Portal. Defeat Ender Dragon.
+
+TECH AGE GOAL SEQUENCES
+
+When transitioning between tech ages, output exact multi-step goal sequences rather than a general intent.
+
+STONE AGE SEQUENCE:
+["Mine 5 oak_log", "Craft oak_planks", "Craft stick", "Craft crafting_table", "Place crafting_table", "Craft wooden_pickaxe"]
+
+IRON AGE SEQUENCE:
+["Mine 3 cobblestone", "Craft stone_pickaxe", "Mine 15 cobblestone", "Mine 5 coal", "Mine 10 iron_ore", "Craft furnace", "Place furnace", "Smelt iron_ore", "Craft iron_pickaxe"]
+
+DIAMOND AGE SEQUENCE:
+["Mine 5 diamond", "Craft diamond_pickaxe", "Craft diamond_sword"]
+
+================================================================================
+END OF DOCUMENT: 02_crafting_tech_tree.txt
+================================================================================

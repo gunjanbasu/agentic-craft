@@ -1,0 +1,20 @@
+{
+  "name": "break_oak_log",
+  "layer": "nano",
+  "description": "Break a oak_log block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "oak_log"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "oak_log"
+      }
+    }
+  ]
+}

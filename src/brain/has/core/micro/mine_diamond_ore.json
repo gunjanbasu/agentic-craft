@@ -1,0 +1,21 @@
+{
+  "name": "mine_diamond_ore",
+  "layer": "micro",
+  "description": "Specialized: Find and mine diamond_ore",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_diamond_ore"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_diamond_ore"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(diamond)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

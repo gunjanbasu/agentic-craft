@@ -1,0 +1,14 @@
+{
+  "name": "drop_cobblestone",
+  "layer": "nano",
+  "description": "Drops a stack of cobblestone from inventory.",
+  "params": [],
+  "steps": [
+    {
+      "op": "DROP_ITEM",
+      "params": {
+        "item": "cobblestone"
+      }
+    }
+  ]
+}

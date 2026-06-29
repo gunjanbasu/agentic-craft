@@ -1,0 +1,14 @@
+{
+  "name": "craft_coal",
+  "layer": "nano",
+  "description": "Craft a coal.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "coal"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "say_help",
+  "layer": "nano",
+  "description": "Asks for help in chat.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CHAT",
+      "params": {
+        "message": "I need some help, can someone assist me?"
+      }
+    }
+  ]
+}

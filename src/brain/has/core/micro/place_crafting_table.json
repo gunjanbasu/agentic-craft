@@ -1,0 +1,29 @@
+{
+  "name": "place_crafting_table",
+  "layer": "micro",
+  "description": "Specialized: Place a crafting_table",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "equip_item",
+      "params": {
+        "item": "crafting_table"
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "place_block",
+      "params": {
+        "block": "crafting_table",
+        "target": "dirt"
+      }
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 1000
+      }
+    }
+  ]
+}

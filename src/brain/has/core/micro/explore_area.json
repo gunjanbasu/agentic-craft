@@ -1,0 +1,20 @@
+{
+  "name": "explore_area",
+  "layer": "micro",
+  "description": "Explores the surrounding area blindly. Use this when you are looking for a resource that is not currently visible.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "explore_direction"
+    },
+    {
+      "op": "WAIT",
+      "ms": 1000
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "explore_direction"
+    }
+  ]
+}

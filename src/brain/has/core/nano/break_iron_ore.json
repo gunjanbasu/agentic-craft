@@ -1,0 +1,20 @@
+{
+  "name": "break_iron_ore",
+  "layer": "nano",
+  "description": "Break a iron_ore block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "iron_ore"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "iron_ore"
+      }
+    }
+  ]
+}

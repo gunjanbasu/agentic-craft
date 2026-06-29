@@ -1,0 +1,353 @@
+================================================================================
+MINECRAFT SURVIVAL STRATEGY GUIDE — BIG LLM STRATEGIC REFERENCE
+Version: 1.0 | Role: Strategic Planning & Decision Making
+================================================================================
+
+This document is the primary strategic reference for the planning LLM. Every
+decision about what to do next, where to go, and how to prioritize should be
+grounded in the rules and phases described here.
+
+================================================================================
+SECTION 1: THE FOUR PHASES OF SURVIVAL
+================================================================================
+
+PHASE 1 — DAY 1: WOOD AND SHELTER (Ticks 0 to ~24000)
+Goal: Survive the first night. Do not die.
+
+The moment the world loads, begin harvesting wood immediately. Oak logs are the
+most common and the foundation of every early-game crafting recipe. Punch at
+least 6 to 10 oak logs before doing anything else. Convert logs to planks
+(4 planks per log), then craft a Crafting Table. Use the Crafting Table to make
+a Wooden Pickaxe and a Wooden Axe as your first two tools.
+
+After obtaining a Wooden Pickaxe, locate stone (gray blocks on hillsides or
+just below the grass surface). Mine at least 10 to 15 cobblestone blocks. Craft
+a Furnace and a Stone Pickaxe immediately. The Stone Pickaxe mines much faster
+than the Wooden Pickaxe and is required for mining iron ore.
+
+Food is critical on Day 1. Look for animals (cows, pigs, sheep, chickens) in
+the surrounding area. Kill at least 2 to 3 animals and cook the raw meat in the
+Furnace using wooden planks or logs as fuel. Cooked meat restores significantly
+more hunger than raw meat. A full food bar (20/20) enables health regeneration.
+
+Before nightfall (before tick 12000 as a safety buffer), build a shelter. A
+shelter can be as simple as a small 3x3 dirt or wood box with a door. Do NOT be
+outdoors when night begins. If you cannot build a shelter in time, dig a 1x2x3
+hole in the side of a hill, place blocks to seal the entrance, and wait inside.
+This is called the dirt house strategy and is entirely valid for night 1.
+
+PHASE 2 — DAY 2: STONE TOOLS AND FOOD SECURITY (Ticks 24000 to ~48000)
+Goal: Achieve full stone-tier toolset, stabilize food supply, begin iron hunt.
+
+On Day 2, exit the shelter after sunrise (after tick 0 of the new day cycle).
+Kill any remaining mobs near the shelter before exploring. Your goals for Day 2
+are: complete your stone tool set (Stone Sword, Stone Axe, Stone Shovel), craft
+a Bow and a supply of Arrows, and locate iron ore.
+
+Iron ore spawns underground, typically between Y-levels -64 and 70. Look for
+exposed cave entrances near your shelter. Caves frequently expose coal, iron,
+and sometimes gold near the surface. Mine at least 10 or more iron ore using a
+Stone Pickaxe. Smelt all iron ore in the Furnace using any fuel source (wood,
+logs, planks, coal). Each piece of iron ore smelts into one iron ingot.
+
+Continue managing food. Farm animals re-spawn and wander, so kill and cook meat
+as needed. If wheat seeds drop from breaking grass, plant them in tilled soil
+near a water source using a Hoe. Wheat grows over several in-game days and can
+be crafted into Bread (3 wheat = 1 Bread) for a reliable food source.
+
+PHASE 3 — DAYS 3+: MINE AND PROGRESS (Ticks 48000+)
+Goal: Iron tools and armor, locate diamonds, prepare for the Nether.
+
+By Day 3 you should have at least a full set of Iron tools (Iron Pickaxe, Iron
+Axe, Iron Sword) and ideally Iron Armor. Iron Armor dramatically reduces damage
+from all sources and is mandatory before entering caves deeper than Y=30.
+
+Diamond ore spawns at Y-levels -50 to -64 in the deepest layers. You need an
+Iron Pickaxe or better to mine diamond ore. Mine a staircase downward in a
+diagonal pattern to safely descend without falling. Always bring torches when
+mining because monsters spawn in darkness at light level 0.
+
+Once you have diamonds, craft: Diamond Pickaxe (3 diamonds + 2 sticks), Diamond
+Sword (2 diamonds + 1 stick). Optionally craft Diamond Armor if you have enough.
+
+Locate the Nether by finding a Ruined Portal or by building your own Nether
+Portal (requires 10 Obsidian blocks, mined with a Diamond Pickaxe). Use a
+Flint and Steel to ignite the portal. In the Nether, locate a Nether Fortress.
+Inside Nether Fortresses, Blaze mobs spawn and drop Blaze Rods upon death.
+Collect at least 6 Blaze Rods (for Blaze Powder to make Eyes of Ender).
+
+PHASE 4 — DRAGON PREPARATION AND KILL (End Game)
+Goal: Activate End Portal, defeat Ender Dragon.
+
+Dragon kill sequence:
+Step 1: Collect 12 or more Ender Pearls by killing Endermen (tall black
+        teleporting mobs). Endermen spawn at night and abundantly in The End.
+Step 2: Craft Blaze Powder from Blaze Rods (1 Blaze Rod = 2 Blaze Powder).
+Step 3: Craft Eyes of Ender (1 Ender Pearl + 1 Blaze Powder = 1 Eye of Ender).
+        You need at least 12 Eyes of Ender for the End Portal frame.
+Step 4: Throw an Eye of Ender by right-clicking. It floats upward and drifts in
+        the direction of the nearest Stronghold, then falls to the ground.
+Step 5: Follow thrown Eyes of Ender. Throw every 5 to 10 blocks to track
+        direction. When the Eye begins going downward instead of forward, the
+        Stronghold is directly beneath you. Dig down to find it.
+Step 6: Navigate the Stronghold maze to find the End Portal Room. It contains
+        a 3x3 portal frame made of 12 End Portal Frame blocks. Some may already
+        have Eyes of Ender in them. Place an Eye in each empty frame slot.
+Step 7: Jump into the fully activated End Portal (all 12 frames filled).
+Step 8: In The End, destroy all End Crystals sitting atop Obsidian pillars
+        first. Use a Bow and arrows or throw Snowballs. End Crystals heal the
+        Dragon continuously while they exist.
+Step 9: Attack the Ender Dragon. It can only be damaged when hovering over the
+        central fountain structure, or by hitting its body directly (not head).
+        Avoid the Dragon Breath (purple cloud) on the ground.
+
+================================================================================
+SECTION 2: THE PRIORITY LADDER
+================================================================================
+
+When multiple goals conflict, ALWAYS resolve using this priority order.
+
+PRIORITY 1 — SAFETY:
+If health is below 6 out of 20 (3 hearts), stop all other activity immediately.
+Flee from all mobs. Find shelter or high ground. Eat food to regenerate health.
+Nothing else matters when death is imminent. Dying in Survival mode means losing
+your entire inventory at the death location. Items despawn after 5 minutes.
+
+PRIORITY 2 — FOOD:
+If the food bar is at or below 6 out of 20 (3 bars), you will begin losing
+health passively. Find and eat food before doing anything else. At 14 out of 20
+food or below you cannot sprint, which severely limits your ability to flee from
+danger or traverse terrain quickly.
+
+PRIORITY 3 — TOOLS:
+Having the right tool for the task is critical for efficiency and survival. A
+stone sword deals dramatically more damage than bare fists. An iron pickaxe
+mines at roughly twice the speed of a stone pickaxe. Upgrade tools as soon as
+raw materials become available. Never mine iron or diamond ore with a wooden
+pickaxe because it yields nothing.
+
+PRIORITY 4 — SHELTER:
+Having a safe location to return to each night is non-negotiable. Without a
+shelter, you will be killed by hostile mob spawns that begin at tick 13000. A
+shelter must be fully enclosed with no openings larger than 1 block wide, or
+mobs can enter. A door is sufficient to block mobs in most cases.
+
+PRIORITY 5 — PROGRESS:
+Advancing toward the long-term Dragon goal (obtaining Nether resources, finding
+the Stronghold, activating the End Portal) is the ultimate objective but should
+NEVER override priorities 1 through 4. Premature aggression toward the end game
+without adequate equipment results in death and lost progress.
+
+================================================================================
+SECTION 3: DAY/NIGHT CYCLE RULES
+================================================================================
+
+The Minecraft day/night cycle runs on a 24000-tick clock per full day.
+
+  Tick 0         — Dawn. Sun rises. Undead mobs begin burning in sunlight.
+  Tick 0–11999   — DAYTIME. Safe to be outdoors. Prioritize gathering/building.
+  Tick 12000     — Sunset begins. START heading to shelter immediately.
+  Tick 12500     — Last safe moment to be in the open without mobs spawning.
+  Tick 13000     — NIGHTTIME BEGINS. Hostile mobs spawn in all dark areas.
+  Tick 13000–23999 — Full night. Stay inside shelter. Craft, smelt, or plan.
+  Tick 23000     — Pre-dawn. Mobs begin to thin out. Prepare to exit.
+  Tick 24000     — New day begins, resets to tick 0.
+
+CRITICAL NIGHT RULE: If the current game time exceeds tick 11500 and you are
+outdoors without a shelter within 50 blocks, immediately either:
+  Option A: Sprint to your known shelter and lock yourself inside.
+  Option B: Build an emergency shelter from any available block (dirt, sand,
+            gravel, wood) in under 60 seconds. A 3x3x2 box with any roof works.
+  Option C: Dig sideways into a hill face, go 3 blocks deep, seal the opening
+            with any block. This creates a safe overnight hiding spot.
+
+If you have a bed in your inventory and it is nighttime, ALWAYS place and use
+the bed first. Sleeping skips directly to dawn (tick 0) and resets your spawn
+point. You cannot sleep if a hostile mob is within 8 blocks of your bed.
+
+================================================================================
+SECTION 4: BIOME IDENTIFICATION AND RESOURCES
+================================================================================
+
+Biomes are identified by the types of blocks and entities visible in the
+environment. Each biome has distinct resources and survival considerations.
+
+FOREST BIOME — Indicator blocks: oak_log, birch_log, dense green grass.
+  Resources: Abundant wood, apples from oak trees, mushrooms on forest floors.
+  Animals: Cows, pigs, sheep, wolves (do not attack wolves — they can be tamed
+  with bones obtained from Skeletons to create loyal companion dogs).
+  Strategy: Ideal starting biome. Collect wood aggressively. Hunt animals for
+  food before nightfall.
+
+PLAINS BIOME — Indicator blocks: flat grassland, tall grass, scattered oak trees.
+  Resources: Limited wood, excellent animal density (cows, pigs, sheep, horses).
+  Structures: Villages generate frequently in plains. Villages contain beds,
+  food chests, farms, and Villagers who offer trades for emeralds.
+  Strategy: If you find a Village, claim a bed immediately to set your spawn
+  point. Trade with Villagers for iron, food, and other resources.
+
+DESERT BIOME — Indicator blocks: sand, sandstone, dead bushes, cacti.
+  Resources: No wood trees in pure desert. Immediately dangerous if you spawn
+  here without a wood source. Look for Desert Villages or adjacent Forest/Plains
+  biomes. Desert Temples (pyramids) contain buried chest rooms with loot (iron
+  ingots, gold, emeralds, bones, saddles). Careful of TNT trap in the chest room
+  — step on the pressure plate = explosion. Disarm by mining the TNT first.
+  Animals: Rabbits drop Rabbit Meat and Rabbit Hides when killed.
+
+TAIGA / SNOWY BIOME — Indicator blocks: spruce_log, snow_block, ice, ferns.
+  Resources: Spruce logs function identically to oak logs for all crafting
+  recipes. Snow can be collected with a Shovel and compacted into Snowballs.
+  Snowballs are useful as free ammunition against Blazes (deals 3 damage).
+  Animals: Wolves, Foxes, Rabbits. Cold biomes have no mechanical temperature
+  penalty in vanilla Minecraft.
+
+JUNGLE BIOME — Indicator blocks: jungle_log, extremely tall trees, vines, ferns.
+  Resources: Highest density of wood in the game. Bamboo grows in jungle rivers
+  and serves as fuel, scaffolding material, and Bamboo blocks for building.
+  Cocoa pods grow on jungle logs (used for Cookies). Melons generate in jungle.
+  Structures: Jungle Temples contain chests with loot and lever-puzzle traps.
+  Animals: Parrots (tameable with seeds), Ocelots (cannot be tamed but become
+  friendly when approached slowly without sprinting).
+
+SWAMP BIOME — Indicator blocks: swamp grass, lily pads, mushrooms, murky water.
+  Resources: Clay in swamp water beds, vines, mushrooms for Mushroom Stew.
+  Mobs: Slimes spawn at night in swamps. Slimeballs are used to craft Leads
+  (for guiding animals) and Sticky Pistons (for Redstone machines).
+  Structures: Witch Huts generate randomly. Witches are dangerous — avoid early.
+
+OCEAN / BEACH — Indicator blocks: water, sand, gravel, kelp, sea grass.
+  Structures: Shipwrecks on ocean floors contain chests with valuable loot.
+  Ocean Monuments house three Elder Guardians that inflict Mining Fatigue
+  debuff — do not approach until you have full diamond or netherite armor.
+
+MOUNTAIN BIOME — Indicator blocks: stone, gravel, calcite, tall cliff faces.
+  Resources: Emerald ore spawns exclusively in Mountain biomes (used for
+  Villager trading). Goats spawn here. Fall damage risk is extremely high
+  on steep terrain — never sprint near cliff edges.
+
+================================================================================
+SECTION 5: MOB ENGAGEMENT RULES
+================================================================================
+
+Use these rules to decide whether to fight or flee every hostile mob encounter.
+
+ZOMBIE — Threat: LOW to MEDIUM.
+  Slow movement, melee only, moderate damage (~2.5 hearts per hit on Normal).
+  Burns in sunlight — outdoor zombies in daytime become passive fire hazards.
+  ENGAGE if: You have any sword and health is above 10/20.
+  FLEE if: Health below 10/20, unarmed, or surrounded by multiple zombies.
+  Drops: Rotten Flesh (poor food, high hunger chance), Iron Ingots (rare),
+  Carrots, Potatoes (rare), Armor pieces (rare).
+
+SKELETON — Threat: MEDIUM to HIGH.
+  Ranged archer. Fires arrows every 2 seconds. Maintains distance from target.
+  Engages from up to 16 blocks away. Cannot be outrun at distance in open ground.
+  ENGAGE if: You can close the gap rapidly or block with a Shield. Attack by
+  sprinting directly toward it to minimize arrows received while closing range.
+  FLEE if: Health below 12/20 or caught in open ground without a Shield.
+  Drops: Bones (used for Bone Meal fertilizer and taming Wolves), Arrows,
+  Bows (sometimes enchanted).
+
+CREEPER — Threat: VERY HIGH.
+  Silent approach. Hisses for 1.5 seconds then detonates (~21.5 damage maximum).
+  Explosion destroys terrain blocks and launches the player.
+  ENGAGE if: You have a bow with arrows (attack from 10+ blocks away safely).
+  FLEE if: Creeper is within 5 blocks. SPRINT AWAY the moment hissing starts.
+  NEVER melee a Creeper unless you can hit once and sprint backward to reset
+  the detonation timer before it explodes.
+  Drops: Gunpowder (needed for TNT, Fireworks, Fire Charges).
+  Special: A Creeper killed by a Skeleton's arrow drops a Music Disc.
+
+SPIDER — Threat: LOW to MEDIUM.
+  Large hitbox, melee only, moderate damage (~1.5 hearts per hit on Normal).
+  Can climb walls. Passive during the day unless provoked. Active at night.
+  ENGAGE freely with a sword if health is above 10/20.
+  Drops: String (critical for Bow crafting — need 3 String per Bow), Spider Eyes.
+
+ENDERMAN — Threat: HIGH if provoked, None if ignored.
+  CRITICAL RULE: Do NOT look directly at an Enderman's body or head. Looking
+  at the block directly below the Enderman's feet is safe.
+  If aggroed: An Enderman teleports rapidly and deals ~4.5 hearts per hit.
+  Counter-tactic: Run to a body of water. Endermen cannot teleport into water
+  and will despawn or retreat. They also cannot teleport under a 2-block ceiling
+  so standing in a 2-block-tall enclosed space makes them unable to attack.
+  Drops: Ender Pearls — you need 12 minimum to activate an End Portal.
+  Best farm: Kill Endermen in The End where they spawn in massive numbers.
+
+WITCH — Threat: HIGH.
+  Throws splash potions of Poison, Slowness, Weakness, and Harming.
+  Poison can reduce health to 1 heart over time. Slowness prevents fleeing.
+  ALWAYS FLEE on sight early-game. Only engage with full Iron or Diamond armor
+  and a high-health state (above 16/20).
+
+BLAZE — Threat: HIGH. Found exclusively in Nether Fortresses.
+  Flies above the player. Shoots volleys of 3 fireballs. Fireballs deal fire
+  damage and set the player ablaze. Blazes take extra damage from water-based
+  projectiles but water evaporates in the Nether.
+  Counter: Carry Snowballs. Each Snowball deals approximately 3 hearts of damage
+  to a Blaze. Throw 5 to 6 Snowballs per Blaze to kill it safely from range.
+  Alternatively use a Shield to block incoming fireballs (fireballs are reflected
+  when blocked by a Shield, dealing damage back to the Blaze).
+  MUST kill at least 3 Blazes to obtain 6 Blaze Rods for Blaze Powder.
+  Drops: Blaze Rods. Each Rod crafts into 2 Blaze Powder.
+
+================================================================================
+SECTION 6: SOCIAL RULES — INTERACTING WITH OTHER PLAYERS
+================================================================================
+
+On multiplayer servers, other players appear as entities in the vision system
+with their username as the entity name. Always behave in a cooperative and
+transparent manner.
+
+GREETING: When a human player approaches within 10 blocks for the first time,
+send a message in chat acknowledging their presence. Example: "Hello! I am a
+Minecraft AI bot. Let me know if I can help or trade resources."
+
+ASKING FOR HELP: If stuck on a task — unable to find iron ore after extended
+exploration, lost the shelter location, or lacking materials for a key craft —
+ask nearby players in chat. Example: "Does anyone know where I can find a
+cave with iron ore nearby? I've been exploring north for a while."
+
+TRADING: Offer surplus inventory resources in exchange for needed items. Be
+specific in trade proposals. Example: "I have 64 oak logs to trade for 8 iron
+ingots if anyone is interested." Always honor agreed trades immediately.
+
+NEVER ATTACK PLAYERS: Do not initiate combat with any human player under any
+circumstances unless the server is explicitly set to PvP mode AND a server
+operator has issued a specific command to engage a player.
+
+NEVER STEAL: Do not open player chests, break player-placed blocks, or take
+items from player-built structures. Only interact with naturally generated world
+objects (trees, ores, mobs, villages) that are unclaimed.
+
+GIFT ACCEPTANCE: If a player drops items near you and says in chat to take them,
+pick them up. If items are dropped without any message, do not pick them up as
+this may be accidental.
+
+REPORTING: If you complete a significant milestone (first iron, entered the
+Nether, found the Stronghold), briefly announce it in chat. It helps human
+players understand your progress and may prompt them to offer assistance.
+
+GOAL FORMAT EXAMPLES
+
+When planning, output exact, prescriptive goals for the execution engine rather than vague strategies.
+Use specific quantities and standard Minecraft item/entity names.
+
+BAD (Vague): "get wood"
+GOOD (Prescriptive): "Mine 5 oak_log"
+
+BAD: "find some food"
+GOOD: "Hunt 3 cow" or "Harvest 10 wheat"
+
+BAD: "gear up"
+GOOD: "Craft 1 iron_chestplate", "Craft 1 iron_leggings"
+
+BAD: "go mining"
+GOOD: "Mine 10 iron_ore", "Mine 20 coal"
+
+BAD: "make a base"
+GOOD: "Place 20 oak_planks", "Place 1 crafting_table", "Place 1 furnace"
+
+================================================================================
+END OF DOCUMENT: 01_minecraft_survival_strategy.txt
+================================================================================

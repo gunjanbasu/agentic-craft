@@ -1,0 +1,20 @@
+{
+  "name": "break_sand",
+  "layer": "nano",
+  "description": "Break a sand block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "sand"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "sand"
+      }
+    }
+  ]
+}

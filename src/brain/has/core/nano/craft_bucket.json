@@ -1,0 +1,14 @@
+{
+  "name": "craft_bucket",
+  "layer": "nano",
+  "description": "Craft a bucket.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CRAFT_RECIPE",
+      "params": {
+        "item": "bucket"
+      }
+    }
+  ]
+}

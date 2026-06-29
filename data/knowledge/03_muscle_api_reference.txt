@@ -1,0 +1,463 @@
+================================================================================
+MUSCLE API REFERENCE — SMALL LLM ACTION EXECUTION MANUAL
+Version: 1.0 | Role: Action Dispatch & Task Execution Reference
+================================================================================
+
+This document is the complete reference for the Small (Muscle) LLM. The Muscle
+LLM receives task instructions from the Planning LLM and converts them into
+discrete API calls against the Minecraft bot's action engine. Every available
+action, its syntax, its parameters, and its expected behaviors are documented
+here in full.
+
+CORE PRINCIPLE: The Muscle LLM executes one action at a time. After each
+action, it receives a feedback message: either "succeeded" or "failed: [reason]".
+If an action fails, do NOT repeat it unchanged. Read the failure reason and
+either modify the action parameters or select a different action.
+
+================================================================================
+SECTION 1: COMPLETE ACTION REFERENCE
+================================================================================
+
+Each action is documented with:
+  - Full syntax
+  - What it does mechanically
+  - Required preconditions
+  - Expected outcomes
+  - Common failure reasons and how to resolve them
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: MINE_BLOCK [block_name]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    MINE_BLOCK oak_log
+           MINE_BLOCK iron_ore
+           MINE_BLOCK cobblestone
+           MINE_BLOCK coal_ore
+
+What it does: The bot locates the nearest visible block matching the specified
+block_name, pathfinds to it, equips the appropriate tool from inventory (fastest
+for that block type), and breaks the block. The resulting item drop is
+automatically collected if it lands within pickup range.
+
+Preconditions:
+  - The specified block must be visible in the bot's sensor field (within 5
+    blocks typically, or line-of-sight up to 16 blocks for larger features).
+  - For iron_ore, gold_ore, redstone_ore: bot must have a stone_pickaxe or
+    better in inventory. Using a wooden_pickaxe on these yields NO drops.
+  - For diamond_ore, emerald_ore: bot must have an iron_pickaxe or better.
+  - For obsidian: bot must have a diamond_pickaxe or better.
+
+Expected outcome: "succeeded: mined 1 oak_log, collected 1 oak_log"
+Failure modes:
+  - "failed: block not found in vision" → No block of that type visible.
+    Resolution: Use EXPLORE to move to a new area, then try again.
+  - "failed: insufficient tool tier" → Wrong pickaxe for the ore type.
+    Resolution: Craft a higher-tier pickaxe first.
+  - "failed: path blocked" → Cannot reach block due to terrain obstruction.
+    Resolution: Use MOVE_TO to navigate closer, then retry.
+
+Block name reference (use these exact names):
+  Wood types:  oak_log, birch_log, spruce_log, jungle_log, acacia_log,
+               dark_oak_log, mangrove_log
+  Stone types: cobblestone, stone, deepslate, andesite, diorite, granite
+  Ores:        coal_ore, iron_ore, gold_ore, diamond_ore, redstone_ore,
+               lapis_ore, emerald_ore, copper_ore, deepslate_iron_ore,
+               deepslate_diamond_ore, deepslate_coal_ore
+  Other:       dirt, gravel, sand, grass_block, obsidian, netherrack,
+               glowstone, nether_quartz_ore, ancient_debris
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: MOVE_TO [entity_name or block_name or coordinate]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    MOVE_TO cow
+           MOVE_TO crafting_table
+           MOVE_TO iron_ore
+           MOVE_TO furnace
+
+What it does: Activates the pathfinding engine to navigate to the nearest
+entity or block matching the specified name. The bot will follow a collision-
+aware path, jumping over 1-block obstacles and falling safely up to 3 blocks.
+The action completes when the bot is within 2 blocks of the target.
+
+Preconditions:
+  - The target entity or block must be detectable by the sensor system. Entities
+    must be within the bot's entity detection radius (typically 16 blocks).
+    Blocks must be in the visible_blocks list.
+  - The path must not be permanently obstructed (e.g., the target is behind a
+    wall with no accessible route).
+
+Expected outcome: "succeeded: arrived within 2 blocks of [target]"
+Failure modes:
+  - "failed: target not found" → Not visible. Use EXPLORE first.
+  - "failed: no path to target" → Blocked terrain. Use EXPLORE in a different
+    direction to find a clear route.
+  - "failed: target moved" → Entity moved during pathfinding. Retry the action.
+
+Entity names reference:
+  Passive mobs: cow, pig, sheep, chicken, rabbit, horse, donkey, llama, wolf,
+                cat, ocelot, villager, wandering_trader
+  Hostile mobs: zombie, skeleton, creeper, spider, enderman, witch, blaze,
+                ghast, zombie_piglin, wither_skeleton, slime, magma_cube
+  Neutral mobs: bee, goat, panda, polar_bear, dolphin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: ATTACK [entity_name]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    ATTACK zombie
+           ATTACK skeleton
+           ATTACK creeper
+           ATTACK cow
+
+What it does: The bot equips the best available weapon (sword preferred over
+axe, axe over bare hands), approaches the nearest entity of the specified type,
+and engages in melee combat. The bot will continue attacking until the target
+dies, the bot's health drops below 6/20 (emergency flee), or the entity escapes
+detection range.
+
+Preconditions:
+  - Target entity must be visible in the sensor data.
+  - Bot health should ideally be above 10/20 before engaging hostile mobs.
+  - For ranged mobs (Skeleton, Ghast, Blaze): ATTACK will attempt melee rush.
+    Consider using MINE_BLOCK to get snowballs or issue bow-based commands.
+
+Expected outcome: "succeeded: killed [entity_name], collected [drops]"
+Failure modes:
+  - "failed: target not found" → Entity not visible. Use EXPLORE to search.
+  - "failed: health critical, fled combat" → Bot health dropped to danger level.
+    Resolution: EAT food immediately, then reconsider engagement.
+  - "failed: target fled out of range" → Target entity despawned or ran away.
+    Resolution: Retry ATTACK or MOVE_TO [entity] to re-engage.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: CRAFT [item_name]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    CRAFT oak_planks
+           CRAFT stick
+           CRAFT crafting_table
+           CRAFT wooden_pickaxe
+           CRAFT stone_sword
+           CRAFT iron_ingot
+
+What it does: The CRAFT action checks whether the bot has the required
+ingredients in inventory. If a Crafting Table is required (3x3 recipe) and one
+is placed within 4 blocks, the bot uses it. If a Furnace recipe is needed
+(smelting), the bot checks for a nearby placed Furnace and available fuel.
+The action auto-resolves intermediate recipes if the auto-resolve flag is set:
+e.g., CRAFT wooden_pickaxe will automatically craft planks and sticks first
+if logs are present in inventory and planks/sticks are missing.
+
+Preconditions:
+  - All required raw materials must be in bot's inventory.
+  - For 3x3 grid recipes: a crafting_table must be placed within 4 blocks.
+  - For smelting recipes: a furnace must be placed within 4 blocks AND the
+    inventory must contain valid fuel (coal, wood, planks, etc.).
+  - For 2x2 inventory recipes: no external block required.
+
+Expected outcome: "succeeded: crafted 1 [item_name]"
+Failure modes:
+  - "failed: missing ingredients [list]" → Check inventory; gather materials.
+  - "failed: crafting_table not found nearby" → PLACE_BLOCK crafting_table first.
+  - "failed: furnace not found nearby" → PLACE_BLOCK furnace first.
+  - "failed: no fuel in inventory" → Add coal, logs, or planks to inventory.
+  - "failed: unknown recipe" → Item name is misspelled or non-craftable. Check
+    spelling against the recipe list in 02_crafting_tech_tree.txt.
+
+Item names for CRAFT (use exact Minecraft IDs):
+  oak_planks, birch_planks, spruce_planks, stick, crafting_table, furnace,
+  wooden_pickaxe, wooden_axe, wooden_sword, wooden_shovel, wooden_hoe,
+  stone_pickaxe, stone_axe, stone_sword, stone_shovel, stone_hoe,
+  iron_pickaxe, iron_axe, iron_sword, iron_shovel, iron_hoe,
+  iron_helmet, iron_chestplate, iron_leggings, iron_boots,
+  diamond_pickaxe, diamond_axe, diamond_sword,
+  diamond_helmet, diamond_chestplate, diamond_leggings, diamond_boots,
+  bow, arrow, shield, torch, chest, ladder, bed, door,
+  bread, cooked_beef, cooked_porkchop, cooked_chicken,
+  blaze_powder, eye_of_ender, ender_chest
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: EAT [food_name]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    EAT cooked_beef
+           EAT bread
+           EAT baked_potato
+           EAT cooked_porkchop
+
+What it does: The bot selects the specified food item from inventory, holds it
+in hand, and consumes it. The eating animation takes approximately 1.6 seconds.
+The hunger bar and saturation values are immediately updated upon completion.
+
+Preconditions:
+  - Specified food item must exist in bot's inventory.
+  - Food bar must be below 20/20 (you cannot eat when at maximum hunger).
+
+Expected outcome: "succeeded: ate cooked_beef, food restored to [value]/20"
+Failure modes:
+  - "failed: food item not in inventory" → Check inventory; hunt/cook food first.
+  - "failed: food bar is full" → No action needed; hunger is currently at max.
+
+Food priority ranking (best to worst for efficiency):
+  1. cooked_beef / cooked_porkchop  (4 bars + high saturation)
+  2. cooked_chicken / cooked_mutton (3 bars)
+  3. baked_potato                   (2.5 bars, easy to find)
+  4. bread                          (2.5 bars, craftable from wheat)
+  5. raw_beef / raw_porkchop        (2 bars, no Food Poisoning risk)
+  6. raw_chicken                    (1.5 bars, 30% Food Poisoning risk — avoid)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: EXPLORE [direction]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    EXPLORE north
+           EXPLORE south
+           EXPLORE east
+           EXPLORE west
+           EXPLORE random
+
+What it does: The bot walks in the specified compass direction for approximately
+30 seconds (600 game ticks), continuously updating the sensor data as it moves.
+This is the primary discovery mechanism for finding new biomes, cave entrances,
+animals, ores, and structures. EXPLORE random picks a random direction each time.
+The bot will jump over 1-block obstacles and avoid falling off cliffs during
+exploration movement.
+
+Preconditions:
+  - No specific preconditions. EXPLORE always works unless completely enclosed.
+
+Expected outcome: "succeeded: explored [direction] for 30s, new area scanned"
+Failure modes:
+  - "failed: path blocked (ocean/cliff)" → Direction leads to impassable terrain.
+    Resolution: Try a different direction (e.g., EXPLORE north if EXPLORE east fails).
+
+When to use EXPLORE:
+  - When visible_blocks does not contain the block you need.
+  - When no animals appear in the entity list and you need food.
+  - When you need to find a cave entrance for mining.
+  - When you need to find a village, biome change, or structure.
+  - After spawning in an unfamiliar area to map surroundings.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: STOP [none]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    STOP
+           STOP none
+
+What it does: Immediately halts all currently running bot actions. Cancels any
+active pathfinding, mining, attacking, or crafting in progress. The bot comes
+to a complete standstill. This is useful between task steps to ensure the
+previous action is fully resolved before issuing the next command.
+
+When to use STOP:
+  - After completing a task sequence and waiting for new instructions.
+  - When a dangerous mob approaches while performing another task.
+  - When health drops critically and you need to reassess the situation.
+  - To interrupt a long EXPLORE or MINE sequence early.
+
+Expected outcome: "succeeded: all actions halted"
+Failure modes: None. STOP always succeeds.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: PLACE_BLOCK [block_name]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    PLACE_BLOCK crafting_table
+           PLACE_BLOCK furnace
+           PLACE_BLOCK torch
+           PLACE_BLOCK dirt
+
+What it does: The bot selects the specified block from its inventory and places
+it on the ground directly in front of or adjacent to the bot's current position.
+The block is placed on the nearest solid surface. For functional blocks like
+crafting_table and furnace, they are immediately usable after placement.
+
+Preconditions:
+  - The specified block must be in the bot's inventory.
+  - There must be a valid placement surface (solid block below the target spot).
+  - The placement location must not be obstructed by another block.
+
+Expected outcome: "succeeded: placed [block_name] at [coordinates]"
+Failure modes:
+  - "failed: block not in inventory" → MINE_BLOCK or CRAFT the block first.
+  - "failed: no valid placement surface" → Terrain is irregular. Move to flat ground.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACTION: SLEEP [bed]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Syntax:    SLEEP bed
+
+What it does: The bot searches for a placed bed within proximity, approaches it,
+and initiates the sleep sequence. If successful, game time skips to dawn (tick 0
+of the next day). The bot's spawn point is also updated to the bed location.
+
+Preconditions:
+  - A bed must be placed in the world and accessible.
+  - It must currently be nighttime (tick 13000 to 23999).
+  - No hostile mob can be within 8 blocks of the bed.
+  - On multiplayer servers, ALL online players must sleep simultaneously for
+    the night-skip to occur. If other players are present and not sleeping,
+    the skip may not activate. The bot still remains safe inside.
+
+Expected outcome: "succeeded: slept through night, time is now dawn"
+Failure modes:
+  - "failed: no bed found nearby" → CRAFT a bed first (3 wool + 3 planks).
+    Wool is obtained from Sheep using Shears or by killing Sheep (0–3 wool).
+  - "failed: it is not night" → Wait until tick 13000 to attempt sleep.
+  - "failed: monsters nearby" → ATTACK or flee the mobs within 8 blocks first.
+
+Bed recipe for reference:
+  [wool][wool][wool]
+  [oak_planks][oak_planks][oak_planks]
+  = 1 bed (white_bed). Color matches wool color used.
+
+================================================================================
+SECTION 2: THE FAILURE LOG SYSTEM
+================================================================================
+
+After EVERY action, the execution engine logs the result. Failed actions are
+added to a persistent Failure Log that the Muscle LLM must consult before
+repeating any action.
+
+FAILURE LOG FORMAT:
+  [tick: 14230] MINE_BLOCK diamond_ore — failed: insufficient tool tier
+  [tick: 14580] MOVE_TO enderman — failed: target fled out of range
+  [tick: 15000] EAT raw_chicken — succeeded (but avoid future: Food Poisoning)
+
+CORE RULE: If an action appears in the failure log with the SAME parameters, do
+NOT repeat it unchanged. Modify parameters or take a prerequisite action first.
+
+FAILURE RESOLUTION MATRIX:
+  Failure: "block not found in vision"
+  → Use EXPLORE to move to a new area, then retry MINE_BLOCK.
+
+  Failure: "insufficient tool tier"
+  → Check what tier is needed for the block, craft the required tool.
+  → Example: diamond_ore needs iron_pickaxe, not stone_pickaxe.
+
+  Failure: "missing ingredients [X, Y]"
+  → Mine or craft the missing ingredients first, then retry CRAFT.
+
+  Failure: "target not found"
+  → Entity no longer visible. Use EXPLORE and look for entities in sensor data.
+
+  Failure: "health critical, fled combat"
+  → IMMEDIATELY EAT food to restore health before any other action.
+  → Do not re-engage the same mob until health is above 14/20.
+
+  Failure: "no path to target"
+  → Try EXPLORE in a different direction to find an alternate approach route.
+
+  Failure: "crafting_table not found nearby"
+  → Check inventory for crafting_table. If present, PLACE_BLOCK crafting_table.
+  → If not in inventory, CRAFT crafting_table (needs 4 planks).
+
+================================================================================
+SECTION 3: COMPOUND TASK DECOMPOSITION
+================================================================================
+
+Complex goals must be decomposed into atomic action sequences. The Muscle LLM
+receives a high-level goal from the Planning LLM and breaks it into steps.
+
+EXAMPLE COMPOUND TASK: "Get a Wooden Pickaxe from scratch"
+  Precondition check: No logs, planks, sticks, or crafting_table in inventory.
+  Action sequence:
+    Step 1: MINE_BLOCK oak_log
+            (repeat until 3+ oak_log in inventory)
+    Step 2: CRAFT oak_planks
+            (converts logs to planks — 1 log = 4 planks, need 7 total planks)
+    Step 3: CRAFT stick
+            (2 planks = 4 sticks, need 2 sticks for pickaxe)
+    Step 4: CRAFT crafting_table
+            (4 planks = 1 crafting_table)
+    Step 5: PLACE_BLOCK crafting_table
+            (must be placed before 3x3 recipes are available)
+    Step 6: CRAFT wooden_pickaxe
+            (3 planks + 2 sticks, uses placed crafting_table)
+  Final state: wooden_pickaxe now in inventory.
+
+EXAMPLE COMPOUND TASK: "Smelt iron ore and get an Iron Pickaxe"
+  Precondition check: Has iron_ore in inventory, has furnace placed nearby,
+  has coal or other fuel in inventory.
+    Step 1: PLACE_BLOCK furnace (if not already placed)
+    Step 2: CRAFT iron_ingot (auto-smelts iron_ore using available fuel)
+            (repeat until 3+ iron_ingots in inventory)
+    Step 3: CRAFT iron_pickaxe
+            (requires crafting_table nearby — PLACE_BLOCK crafting_table if needed)
+  Final state: iron_pickaxe now in inventory. Ready to mine deeper ore tiers.
+
+EXAMPLE COMPOUND TASK: "Find and kill a Cow for food"
+    Step 1: EXPLORE random (scan for cow in entity list)
+            If "cow" appears in entities list, proceed to Step 2.
+            If not, repeat EXPLORE in different direction.
+    Step 2: MOVE_TO cow (approach the cow)
+    Step 3: ATTACK cow (kill the cow, auto-collects raw_beef and leather)
+    Step 4: PLACE_BLOCK furnace (if no furnace nearby)
+    Step 5: CRAFT cooked_beef (smelt raw_beef using available fuel)
+    Step 6: EAT cooked_beef (restore hunger)
+  Final state: hunger bar restored.
+
+EXAMPLE COMPOUND TASK: "Build emergency shelter before nightfall"
+    Step 1: MINE_BLOCK dirt (collect 12+ dirt blocks)
+    Step 2: PLACE_BLOCK dirt (lay floor/walls — repeat 8 times for 3x3 area)
+            (bot places blocks around itself in an enclosing pattern)
+    Step 3: PLACE_BLOCK dirt (seal the roof — cover top of shelter)
+    Step 4: STOP
+  Final state: Enclosed dirt shelter, safe from mob spawns.
+
+================================================================================
+SECTION 4: ACTION CHAINING RULES
+================================================================================
+
+The Muscle LLM follows these rules when executing multi-step action sequences:
+
+RULE 1 — SEQUENTIAL EXECUTION:
+  Execute one action at a time. Wait for the feedback result before issuing the
+  next action. Never issue two actions simultaneously.
+
+RULE 2 — FAILURE CHECKPOINT:
+  After any "failed:" result, pause the current sequence. Consult the failure
+  reason. Resolve the prerequisite failure before continuing. Do not skip ahead.
+
+RULE 3 — HEALTH CHECKPOINT:
+  Before EVERY ATTACK action, verify that current health in sensor data is above
+  10/20. If health is 10 or below, issue EAT [best food available] first.
+
+RULE 4 — INVENTORY CHECKPOINT:
+  Before EVERY CRAFT action, verify that required ingredients are in inventory.
+  If not, pause the craft sequence and issue MINE_BLOCK or ATTACK to gather them.
+
+RULE 5 — TOOL CHECKPOINT:
+  Before EVERY MINE_BLOCK action on a non-wood/dirt block, verify the correct
+  tool tier is in inventory. Attempting iron_ore with wooden_pickaxe = wasted time.
+
+RULE 6 — TIME AWARENESS:
+  If sensor data shows game time above 11500 and bot is outdoors, suspend all
+  non-shelter tasks. Immediately build emergency shelter or navigate to known one.
+
+RULE 7 — NO INFINITE LOOPS:
+  If the same action fails 3 consecutive times in a row with the same failure
+  reason, escalate back to the Planning LLM with a status report rather than
+  continuing to retry. This prevents the bot from getting permanently stuck.
+
+FAILURE RECOVERY GOAL CHAINS
+
+If a low-level Muscle API action fails, inject the following goal chains to recover.
+
+FAILURE: CRAFT fails due to "Missing Ingredients"
+RECOVERY CHAIN: 
+["Check inventory", "Identify missing item", "Mine/Harvest/Hunt <missing_item>"]
+
+FAILURE: MINE fails due to "Tool breaks"
+RECOVERY CHAIN:
+["Check inventory for backup tool", "Craft <tool_type>"]
+
+FAILURE: INTERACT fails due to "Block out of reach"
+RECOVERY CHAIN:
+["Move to <block_coordinates>"]
+
+FAILURE: HUNT fails due to "Entity died" (Killed by environment)
+RECOVERY CHAIN:
+["Search for dropped items", "Find new <entity_name>"]
+
+FAILURE: MOVE fails due to "Path blocked"
+RECOVERY CHAIN:
+["Mine <blocking_block>", "Jump over obstacle", "Find alternate path"]
+
+================================================================================
+END OF DOCUMENT: 03_muscle_api_reference.txt
+================================================================================

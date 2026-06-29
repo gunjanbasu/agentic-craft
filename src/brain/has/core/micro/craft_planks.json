@@ -1,0 +1,10 @@
+{
+  "name": "craft_planks",
+  "layer": "micro",
+  "description": "Crafts planks from logs in inventory.",
+  "steps": [
+    { "op": "OPEN_INVENTORY" },
+    { "op": "FEEDBACK_GATE", "check": "inventory_contains(any_log)", "on_fail": "ABORT" },
+    { "op": "WAIT", "params": { "ms": 500 } }
+  ]
+}

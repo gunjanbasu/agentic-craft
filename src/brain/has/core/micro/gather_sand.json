@@ -1,0 +1,21 @@
+{
+  "name": "gather_sand",
+  "layer": "micro",
+  "description": "Specialized: Find and gather sand",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_sand"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_sand"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(sand)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

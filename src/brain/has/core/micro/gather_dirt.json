@@ -1,0 +1,21 @@
+{
+  "name": "gather_dirt",
+  "layer": "micro",
+  "description": "Specialized: Find and gather dirt",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_dirt"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_dirt"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(dirt)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

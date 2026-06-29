@@ -1,0 +1,14 @@
+{
+  "name": "move_to_spruce_log",
+  "layer": "nano",
+  "description": "Move closer to spruce_log.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "spruce_log"
+      }
+    }
+  ]
+}

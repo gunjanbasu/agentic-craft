@@ -1,0 +1,20 @@
+{
+  "name": "craft_wooden_sword",
+  "layer": "micro",
+  "description": "Specialized: Craft a wooden_sword",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "wooden_sword"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(wooden_sword)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

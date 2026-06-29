@@ -1,0 +1,29 @@
+{
+  "name": "place_furnace",
+  "layer": "micro",
+  "description": "Specialized: Place a furnace",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "equip_item",
+      "params": {
+        "item": "furnace"
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "place_block",
+      "params": {
+        "block": "furnace",
+        "target": "dirt"
+      }
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 1000
+      }
+    }
+  ]
+}

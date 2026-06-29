@@ -1,0 +1,14 @@
+{
+  "name": "move_to_gold_ore",
+  "layer": "nano",
+  "description": "Move closer to gold_ore.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "gold_ore"
+      }
+    }
+  ]
+}

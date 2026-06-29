@@ -1,0 +1,20 @@
+{
+  "name": "craft_planks_generic",
+  "layer": "micro",
+  "description": "Generic: Crafts planks from any log in inventory.",
+  "params": [],
+  "steps": [
+    {
+      "op": "OPEN_INVENTORY"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "craft_oak_planks"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(oak_planks)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

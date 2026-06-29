@@ -1,0 +1,20 @@
+{
+  "name": "break_bed",
+  "layer": "nano",
+  "description": "Break a bed block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "bed"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "bed"
+      }
+    }
+  ]
+}

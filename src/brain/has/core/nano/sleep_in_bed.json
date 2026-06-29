@@ -1,0 +1,14 @@
+{
+  "name": "sleep_in_bed",
+  "layer": "nano",
+  "description": "Sleeps in a nearby bed.",
+  "params": [],
+  "steps": [
+    {
+      "op": "USE_ITEM",
+      "params": {
+        "target_block": "red_bed"
+      }
+    }
+  ]
+}

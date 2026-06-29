@@ -1,0 +1,16 @@
+{
+    "params":  [
+
+               ],
+    "layer":  "nano",
+    "name":  "sneak",
+    "description":  "Crouch/sneak for 3 seconds.",
+    "steps":  [
+                  {
+                      "params":  {
+                                     "ms":  3000
+                                 },
+                      "op":  "SNEAK"
+                  }
+              ]
+}

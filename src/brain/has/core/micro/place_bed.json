@@ -1,0 +1,29 @@
+{
+  "name": "place_bed",
+  "layer": "micro",
+  "description": "Specialized: Place a bed",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "equip_item",
+      "params": {
+        "item": "bed"
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "place_block",
+      "params": {
+        "block": "bed",
+        "target": "dirt"
+      }
+    },
+    {
+      "op": "WAIT",
+      "params": {
+        "ms": 1000
+      }
+    }
+  ]
+}

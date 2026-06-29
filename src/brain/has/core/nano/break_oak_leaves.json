@@ -1,0 +1,20 @@
+{
+  "name": "break_oak_leaves",
+  "layer": "nano",
+  "description": "Break a oak_leaves block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "oak_leaves"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "oak_leaves"
+      }
+    }
+  ]
+}

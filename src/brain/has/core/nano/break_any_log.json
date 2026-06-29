@@ -1,0 +1,20 @@
+{
+  "name": "break_any_log",
+  "layer": "nano",
+  "description": "Break a any_log block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "any_log"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "any_log"
+      }
+    }
+  ]
+}

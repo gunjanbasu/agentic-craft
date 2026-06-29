@@ -1,0 +1,20 @@
+{
+  "name": "craft_chest",
+  "layer": "micro",
+  "description": "Specialized: Craft a chest",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "chest"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(chest)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

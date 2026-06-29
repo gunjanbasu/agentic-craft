@@ -1,0 +1,20 @@
+{
+  "name": "craft_iron_sword",
+  "layer": "micro",
+  "description": "Specialized: Craft a iron_sword",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "iron_sword"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(iron_sword)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

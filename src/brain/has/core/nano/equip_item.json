@@ -1,0 +1,16 @@
+{
+  "name": "equip_item",
+  "layer": "nano",
+  "description": "Equip an item from inventory to hand",
+  "params": [
+    "item"
+  ],
+  "steps": [
+    {
+      "op": "EQUIP_ITEM",
+      "params": {
+        "item": "$item"
+      }
+    }
+  ]
+}

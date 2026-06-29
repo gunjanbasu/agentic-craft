@@ -1,0 +1,19 @@
+{
+  "name": "shepherd_routine",
+  "layer": "micro",
+  "description": "Finds a sheep, moves to it, and shears it.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_target",
+      "params": {
+        "target": "sheep"
+      }
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "shear_sheep"
+    }
+  ]
+}

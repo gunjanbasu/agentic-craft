@@ -1,0 +1,21 @@
+{
+  "name": "gather_gravel",
+  "layer": "micro",
+  "description": "Specialized: Find and gather gravel",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "move_to_gravel"
+    },
+    {
+      "op": "RUN_NANO",
+      "script": "break_gravel"
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(gravel)",
+      "on_fail": "RETRY_STEP_0"
+    }
+  ]
+}

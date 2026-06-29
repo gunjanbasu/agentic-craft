@@ -1,0 +1,20 @@
+{
+  "name": "craft_bed",
+  "layer": "micro",
+  "description": "Specialized: Craft a bed",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "bed"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(bed)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

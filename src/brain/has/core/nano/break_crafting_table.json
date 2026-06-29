@@ -1,0 +1,20 @@
+{
+  "name": "break_crafting_table",
+  "layer": "nano",
+  "description": "Break a crafting_table block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "crafting_table"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "crafting_table"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "craft_iron_boots",
+  "layer": "micro",
+  "description": "Crafts iron boots using 4 iron ingots.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "iron_boots"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(iron_boots)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

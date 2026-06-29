@@ -1,0 +1,13 @@
+{
+    "params":  [
+
+               ],
+    "layer":  "nano",
+    "name":  "sneak_toggle_on",
+    "description":  "Start sneaking continuously.",
+    "steps":  [
+                  {
+                      "op":  "SNEAK_TOGGLE_ON"
+                  }
+              ]
+}

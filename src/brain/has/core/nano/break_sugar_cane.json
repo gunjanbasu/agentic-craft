@@ -1,0 +1,20 @@
+{
+  "name": "break_sugar_cane",
+  "layer": "nano",
+  "description": "Break a sugar_cane block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "sugar_cane"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "sugar_cane"
+      }
+    }
+  ]
+}

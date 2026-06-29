@@ -1,0 +1,14 @@
+{
+  "name": "move_to_crafting_table",
+  "layer": "nano",
+  "description": "Move closer to crafting_table.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "crafting_table"
+      }
+    }
+  ]
+}

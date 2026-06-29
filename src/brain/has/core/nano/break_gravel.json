@@ -1,0 +1,20 @@
+{
+  "name": "break_gravel",
+  "layer": "nano",
+  "description": "Break a gravel block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "gravel"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "gravel"
+      }
+    }
+  ]
+}

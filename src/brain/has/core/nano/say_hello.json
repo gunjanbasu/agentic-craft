@@ -1,0 +1,14 @@
+{
+  "name": "say_hello",
+  "layer": "nano",
+  "description": "Says hello in chat.",
+  "params": [],
+  "steps": [
+    {
+      "op": "CHAT",
+      "params": {
+        "message": "Hello there!"
+      }
+    }
+  ]
+}

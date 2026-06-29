@@ -1,0 +1,20 @@
+{
+  "name": "craft_iron_chestplate",
+  "layer": "micro",
+  "description": "Crafts an iron chestplate using 8 iron ingots.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_NANO",
+      "script": "craft_recipe",
+      "params": {
+        "item": "iron_chestplate"
+      }
+    },
+    {
+      "op": "FEEDBACK_GATE",
+      "check": "inventory_contains(iron_chestplate)",
+      "on_fail": "ABORT"
+    }
+  ]
+}

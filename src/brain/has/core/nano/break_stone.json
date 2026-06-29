@@ -1,0 +1,20 @@
+{
+  "name": "break_stone",
+  "layer": "nano",
+  "description": "Break a stone block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "stone"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "stone"
+      }
+    }
+  ]
+}

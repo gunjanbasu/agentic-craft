@@ -1,0 +1,24 @@
+{
+  "name": "secure_area",
+  "layer": "macro",
+  "description": "Defense: Secures the immediate area by clearing mobs and placing torches.",
+  "params": [],
+  "steps": [
+    {
+      "op": "RUN_MICRO",
+      "script": "defend_zombie"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "defend_creeper"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_torch"
+    },
+    {
+      "op": "RUN_MICRO",
+      "script": "place_torch"
+    }
+  ]
+}

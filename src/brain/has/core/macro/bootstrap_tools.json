@@ -1,0 +1,10 @@
+{
+  "name": "bootstrap_tools",
+  "layer": "macro",
+  "description": "Get a wooden pickaxe from bare hands.",
+  "steps": [
+    { "op": "RUN_MICRO", "script": "mine_log" },
+    { "op": "RUN_MICRO", "script": "craft_planks" },
+    { "op": "FEEDBACK_GATE", "check": "inventory_contains(planks)", "on_fail": "ABORT" }
+  ]
+}

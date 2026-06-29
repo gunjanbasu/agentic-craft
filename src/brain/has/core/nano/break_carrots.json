@@ -1,0 +1,20 @@
+{
+  "name": "break_carrots",
+  "layer": "nano",
+  "description": "Break a carrots block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "carrots"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "carrots"
+      }
+    }
+  ]
+}

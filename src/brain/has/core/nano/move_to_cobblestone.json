@@ -1,0 +1,14 @@
+{
+  "name": "move_to_cobblestone",
+  "layer": "nano",
+  "description": "Move closer to cobblestone.",
+  "params": [],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "cobblestone"
+      }
+    }
+  ]
+}

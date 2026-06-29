@@ -1,0 +1,14 @@
+{
+  "name": "equip_bucket",
+  "layer": "nano",
+  "description": "Equip bucket to your hand.",
+  "params": [],
+  "steps": [
+    {
+      "op": "EQUIP_ITEM",
+      "params": {
+        "item": "bucket"
+      }
+    }
+  ]
+}

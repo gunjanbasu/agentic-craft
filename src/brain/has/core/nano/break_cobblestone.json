@@ -1,0 +1,20 @@
+{
+  "name": "break_cobblestone",
+  "layer": "nano",
+  "description": "Break a cobblestone block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "cobblestone"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "cobblestone"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "move_to_target",
+  "layer": "nano",
+  "description": "Move closer to a block or entity target",
+  "params": [
+    "target"
+  ],
+  "steps": [
+    {
+      "op": "MOVE_TO_TARGET",
+      "params": {
+        "target": "$target"
+      }
+    }
+  ]
+}

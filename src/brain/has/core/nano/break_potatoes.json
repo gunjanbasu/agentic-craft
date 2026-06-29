@@ -1,0 +1,20 @@
+{
+  "name": "break_potatoes",
+  "layer": "nano",
+  "description": "Break a potatoes block.",
+  "params": [],
+  "steps": [
+    {
+      "op": "LOOK_AT",
+      "params": {
+        "target": "potatoes"
+      }
+    },
+    {
+      "op": "HOLD_LEFT_CLICK",
+      "params": {
+        "target": "potatoes"
+      }
+    }
+  ]
+}
